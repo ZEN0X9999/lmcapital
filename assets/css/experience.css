@@ -756,48 +756,58 @@ main, .site-footer { position: relative; z-index: 1; }
   cursor: pointer;
 }
 .motion-toggle:hover { color: var(--gold-200); }
-.motion-note {
-  position: fixed;
-  left: var(--gutter);
-  bottom: calc(1rem + env(safe-area-inset-bottom));
-  z-index: 120;
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.8rem 1rem;
-  max-width: min(34rem, calc(100% - 2 * var(--gutter)));
-  padding: 0.9rem 3rem 0.9rem 1.2rem;
-  border: 1px solid var(--line-gold-strong);
-  border-radius: 1.1rem;
-  background: rgba(12, 17, 25, 0.92);
-  -webkit-backdrop-filter: blur(12px);
-  backdrop-filter: blur(12px);
-  box-shadow: 0 20px 50px -20px rgba(0, 0, 0, 0.7);
-  color: var(--on-dark-muted);
-  font-size: 0.85rem;
-  line-height: 1.5;
-  opacity: 0;
-  transform: translateY(12px);
-  transition: opacity 0.5s var(--ease-out), transform 0.5s var(--ease-out);
-}
-.motion-note.is-visible { opacity: 1; transform: none; }
-.motion-note p { margin: 0; flex: 1 1 16rem; }
-.motion-note strong { color: var(--on-dark); }
-.motion-note__close {
-  position: absolute;
-  top: 0.45rem;
-  right: 0.55rem;
-  width: 2rem;
-  height: 2rem;
+.motion-offer {
+  width: min(34rem, calc(100% - 2rem));
+  max-height: calc(100% - 2rem);
   padding: 0;
+  overflow: auto;
+  border: 1px solid var(--line-gold-strong);
+  border-radius: 1.5rem;
+  background: linear-gradient(180deg, #1a2230, #0f151e);
+  box-shadow: 0 40px 120px -30px rgba(0, 0, 0, 0.9), 0 0 0 1px rgba(214, 179, 123, 0.08);
+  color: var(--on-dark);
+}
+.motion-offer::backdrop { background: rgba(8, 11, 17, 0.78); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+.motion-offer__preview { position: relative; aspect-ratio: 1200 / 520; overflow: hidden; border-bottom: 1px solid var(--line-gold); }
+.motion-offer__preview img { width: 100%; height: 100%; object-fit: cover; object-position: center; }
+.motion-offer__preview::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 55%, rgba(15, 21, 30, 0.9)); }
+.motion-offer__body { display: grid; gap: 1rem; padding: 1.6rem clamp(1.3rem, 4vw, 2.2rem) 1.8rem; }
+.motion-offer__badge {
+  justify-self: start;
+  margin: -2.9rem 0 0;
+  position: relative;
+  padding: 0.4rem 0.85rem;
+  border-radius: 999px;
+  background: var(--gold-grad);
+  color: var(--navy-900);
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  box-shadow: 0 10px 24px -10px rgba(214, 179, 123, 0.9);
+}
+.motion-offer__title { margin: 0; font-family: var(--font-display); font-size: clamp(1.9rem, 1.5rem + 1.6vw, 2.5rem); font-weight: 500; line-height: 1.1; }
+.motion-offer__title em { font-style: italic; background: var(--gold-text); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.motion-offer__text { margin: 0; font-size: 0.95rem; line-height: 1.6; color: var(--on-dark-muted); }
+.motion-offer__text strong { color: var(--on-dark); }
+.motion-offer__list { display: grid; gap: 0.55rem; margin: 0; padding: 0; list-style: none; font-size: 0.92rem; color: var(--on-dark); }
+.motion-offer__list li { display: grid; grid-template-columns: 1.3rem 1fr; gap: 0.6rem; align-items: baseline; }
+.motion-offer__list li::before { content: "✦"; color: var(--gold-300); font-size: 0.8rem; }
+.motion-offer__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.8rem 1.4rem; margin-top: 0.4rem; }
+.motion-offer__actions .btn { flex: 1 1 14rem; min-height: 3.6rem; }
+.motion-offer__skip {
+  padding: 0.4rem 0;
   border: 0;
-  border-radius: 50%;
   background: none;
   color: var(--on-dark-muted);
-  font-size: 1.3rem;
-  line-height: 1;
+  font-size: 0.85rem;
+  text-decoration: underline;
+  text-decoration-color: rgba(214, 179, 123, 0.35);
+  text-underline-offset: 0.25em;
+  cursor: pointer;
 }
-.motion-note__close:hover { color: var(--gold-200); background: rgba(214, 179, 123, 0.1); }
+.motion-offer__skip:hover { color: var(--on-dark); }
+.motion-offer__note { margin: 0; font-size: 0.75rem; color: var(--on-dark-faint); }
 
 /* veľmi úzke telefóny: hlavička sa musí zmestiť (logo + zvuk + menu) */
 @media (max-width: 380px) {
