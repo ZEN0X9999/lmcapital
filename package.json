@@ -1,0 +1,20 @@
+{
+  "name": "lmcapital-web",
+  "private": true,
+  "version": "2.0.0",
+  "description": "LMCapital – web s interaktívnym 3D zážitkom",
+  "type": "module",
+  "scripts": {
+    "build": "rm -rf assets/js/build && esbuild src/app.js --bundle --splitting --format=esm --minify --target=es2020 --outdir=assets/js/build --chunk-names=chunks/[name]-[hash] --legal-comments=none",
+    "watch": "npm run build -- --watch",
+    "serve": "python3 -m http.server 8765 --bind 127.0.0.1"
+  },
+  "dependencies": {
+    "gsap": "3.15.0",
+    "lenis": "1.3.26",
+    "three": "0.186.0"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2"
+  }
+}

@@ -1,381 +1,788 @@
 <!DOCTYPE html>
 <html lang="sk">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>LM Capital — Trhy netreba poraziť. Stačí im rozumieť.</title>
-  <meta name="description" content="LM Capital — Leo Mizerák. Investovanie zrozumiteľne: vzdelávanie, dlhodobé stratégie a osobný prístup k budovaniu majetku.">
-  <link rel="icon" type="image/jpeg" href="assets/logo.jpg">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;0,9..144,900;1,9..144,600;1,9..144,700&family=Inter:wght@400;500;600;700&display=swap&subset=latin-ext" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>LMCapital | Správa a investovanie majetku</title>
+  <meta name="description" content="LMCapital s. r. o. sa venuje správe a investovaniu majetku klientov. Investičné plány na mieru, investičné stratégie, starostlivosť o portfólio a wealth management s osobným prístupom.">
+  <link rel="canonical" href="https://zen0x9999.github.io/lmcapital/">
+  <meta name="theme-color" content="#151c27">
+
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="sk_SK">
+  <meta property="og:site_name" content="LMCapital">
+  <meta property="og:title" content="LMCapital | Správa a investovanie majetku">
+  <meta property="og:description" content="Investičné plány na mieru, investičné stratégie, správa portfólia a wealth management. Osobne, transparentne a s dlhodobým horizontom.">
+  <meta property="og:url" content="https://zen0x9999.github.io/lmcapital/">
+  <meta property="og:image" content="https://zen0x9999.github.io/lmcapital/assets/img/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="LMCapital – správa a investovanie majetku">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" href="favicon.ico" sizes="48x48">
+  <link rel="icon" href="assets/img/brand/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/img/icons/apple-touch-icon.png">
+  <link rel="manifest" href="site.webmanifest">
+
+  <link rel="preload" href="assets/fonts/cormorant-garamond-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/cormorant-garamond-latin-ext-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/cormorant-garamond-latin-wght-italic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/manrope-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/experience.css">
+  <script>
+    (function () {
+      var d = document.documentElement;
+      d.classList.add('js');
+      var pref = null;
+      try { pref = localStorage.getItem('lm-motion'); } catch (e) {}
+      var sys = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      var reduce = pref ? pref === 'off' : sys;
+      if (sys && !pref) d.classList.add('motion-suggest');
+      // 3D úvod s grafom trhu len s parametrom ?intro (ukážky); inak sa logo zloží z častíc hneď
+      var full = /[?&]intro\b/.test(location.search);
+      if (reduce) d.classList.add('reduce-motion');
+      else d.classList.add(full ? 'intro-full' : 'intro-short');
+      // poistky, ak by sa skript stránky nenačítal
+      setTimeout(function () {
+        var b = document.querySelector('.boot');
+        if (b && !d.classList.contains('intro-running')) b.classList.add('is-leaving');
+      }, 12000);
+      setTimeout(function () { d.classList.add('hero-in'); }, full ? 15000 : 3000);
+    })();
+  </script>
+  <script type="module" src="assets/js/build/app.js"></script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FinancialService",
+    "@id": "https://zen0x9999.github.io/lmcapital/#organizacia",
+    "name": "LMCapital",
+    "legalName": "LMCapital s. r. o.",
+    "url": "https://zen0x9999.github.io/lmcapital/",
+    "logo": "https://zen0x9999.github.io/lmcapital/assets/img/icons/icon-512.png",
+    "image": "https://zen0x9999.github.io/lmcapital/assets/img/og-image.jpg",
+    "description": "Správa a investovanie majetku klientov: investičné plány na mieru, investičné stratégie, správa a starostlivosť o portfólio a wealth management.",
+    "email": "lmcapital24@gmail.com",
+    "telephone": "+421917450780",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "Perecká ul. 2968/16",
+      "addressLocality": "Levice",
+      "postalCode": "934 05",
+      "addressCountry": "SK"
+    },
+    "identifier": { "@type": "PropertyValue", "propertyID": "IČO", "value": "57814082" },
+    "founder": { "@type": "Person", "name": "Leopold Mizerák", "jobTitle": "Zakladateľ a konateľ" },
+    "areaServed": { "@type": "Country", "name": "Slovensko" },
+    "knowsLanguage": "sk",
+    "sameAs": ["https://www.instagram.com/lm_capital_/"],
+    "hasOfferCatalog": {
+      "@type": "OfferCatalog",
+      "name": "Naše služby",
+      "itemListElement": [
+        { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Investičné plány na mieru" } },
+        { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Investičné stratégie" } },
+        { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Správa a starostlivosť o portfólio" } },
+        { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Wealth management" } }
+      ]
+    }
+  }
+  </script>
 </head>
-<body>
+<body data-page="home">
+  <a class="skip-link" href="#obsah">Preskočiť na obsah</a>
 
-<!-- ===== HEADER ===== -->
-<header class="site-header" id="top">
-  <div class="container header-inner">
-    <a href="#top" class="brand">
-      <img src="assets/logo.jpg" alt="LM Capital logo" class="brand-logo">
-      <span class="brand-name">LM&nbsp;<em>CAPITAL</em></span>
-    </a>
-    <nav class="site-nav" id="siteNav">
-      <a href="#o-mne">O mne</a>
-      <a href="#sluzby">Služby</a>
-      <a href="#pristup">Môj prístup</a>
-      <a href="#referencie">Referencie</a>
-      <a href="#instagram">Instagram</a>
-      <a href="#kontakt" class="btn btn-gold btn-nav">Kontakt <span class="arr">→</span></a>
+  <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false" style="position:absolute;width:0;height:0;overflow:hidden">
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h16M14 6l6 6-6 6"/></symbol>
+    <symbol id="i-diag" viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m3.5 7.5 8.5 6 8.5-6"/></symbol>
+    <symbol id="i-instagram" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.4" cy="6.6" r="1" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M15 9V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h3"/></symbol>
+    <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 20.5c1.4-3.7 4.4-5.5 8-5.5s6.6 1.8 8 5.5"/></symbol>
+    <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></symbol>
+    <symbol id="i-sigma" viewBox="0 0 24 24"><path d="M18 5H6l6.5 7L6 19h12"/></symbol>
+    <symbol id="i-horizon" viewBox="0 0 24 24"><path d="M2.5 17.5h19M6 21h12M7 17.5a5 5 0 0 1 10 0M12 4v3M4.9 8.9 7 11M19.1 8.9 17 11"/></symbol>
+      <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.5v13l10-6.5z" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-replay" viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.4-5.7M4 4v4.5h4.5"/></symbol>
+    <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 4v16M6 14l6 6 6-6"/></symbol>
+  </svg>
+
+  <div class="boot" aria-hidden="true">
+    <div class="boot__inner">
+      <img class="boot__mono" src="assets/img/brand/monogram.svg" alt="" width="278" height="225">
+      <p class="boot__word">LMCapital</p>
+      <div class="boot__bar"><span></span></div>
+      <p class="boot__status">Pripájam trhy</p>
+    </div>
+  </div>
+
+  <canvas class="stage" id="stage" aria-hidden="true"></canvas>
+  <div class="cursor" aria-hidden="true"><span class="cursor__dot"></span><span class="cursor__ring"><span class="cursor__label"></span></span></div>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="brand" href="./" aria-label="LMCapital – úvodná stránka">
+        <img class="brand__mono" src="assets/img/brand/monogram.svg" alt="" width="278" height="225">
+        <img class="brand__word" src="assets/img/brand/wordmark.svg" alt="" width="852" height="79">
+      </a>
+      <nav class="nav" aria-label="Hlavná navigácia">
+        <a class="nav__link" href="#o-nas">O nás</a>
+        <a class="nav__link" href="sluzby.html">Služby</a>
+        <a class="nav__link" href="#pribeh">O mne</a>
+        <a class="nav__link" href="#kontakt">Kontakt</a>
+      </nav>
+      <div class="header-actions">
+        <button class="sound-toggle" type="button" aria-pressed="false" aria-label="Zapnúť zvuk" data-magnetic><span class="sound-toggle__bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="sound-toggle__label">Zvuk</span></button>
+        <a class="btn btn--ghost btn--sm header-cta" href="#kontakt" data-magnetic>Konzultácia</a>
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Otvoriť menu"><span></span><span></span></button>
+      </div>
+    </div>
+  </header>
+
+  <div class="mobile-menu" id="mobile-menu">
+    <nav class="mobile-menu__nav" aria-label="Mobilná navigácia">
+      <a class="mobile-menu__link" style="--i:0" href="#o-nas">O nás <small>01</small></a>
+      <a class="mobile-menu__link" style="--i:1" href="sluzby.html">Služby <small>02</small></a>
+      <a class="mobile-menu__link" style="--i:2" href="#pribeh">O mne <small>03</small></a>
+      <a class="mobile-menu__link" style="--i:3" href="#sila-casu">Sila času <small>04</small></a>
+      <a class="mobile-menu__link" style="--i:4" href="#test">Test disciplíny <small>05</small></a>
+      <a class="mobile-menu__link" style="--i:5" href="#kontakt">Kontakt <small>06</small></a>
     </nav>
-    <button class="nav-toggle" id="navToggle" aria-label="Menu" aria-expanded="false">
-      <span></span><span></span><span></span>
-    </button>
-  </div>
-</header>
-
-<!-- ===== HERO ===== -->
-<section class="hero">
-  <div class="hero-glow"></div>
-  <div class="sparkles" aria-hidden="true">
-    <i style="top:14%;left:6%"></i><i style="top:70%;left:3%"></i><i style="top:22%;left:46%"></i>
-    <i style="top:82%;left:55%"></i><i style="top:10%;left:88%"></i><i style="top:58%;left:93%"></i>
-  </div>
-  <div class="container hero-inner">
-    <div class="hero-copy">
-      <p class="eyebrow"><span class="coin">€</span> Leo Mizerák · investovanie zrozumiteľne</p>
-      <h1>Trhy netreba<br>poraziť. <span class="gold-script">Stačí im rozumieť.</span></h1>
-      <p class="hero-sub">Pomáham bežným ľuďom pochopiť svet investícií a budovať majetok
-        pokojne, dlhodobo a bez špekulácií. Žiadne zázračné tipy — len overené
-        princípy vysvetlené tak, aby im rozumel každý.</p>
-      <div class="hero-cta">
-        <a href="#kontakt" class="btn btn-gold btn-lg">Chcem začať investovať <span class="arr">→</span></a>
-        <a href="https://www.instagram.com/lm_capital_/" target="_blank" rel="noopener" class="btn btn-ghost btn-lg">
-          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.6" cy="6.4" r="1.2" fill="currentColor" stroke="none"/></svg>
-          @lm_capital_
-        </a>
-      </div>
-      <ul class="hero-points">
-        <li>Dlhodobé investovanie</li>
-        <li>Žiadne špekulácie</li>
-        <li>Osobný prístup</li>
-      </ul>
-    </div>
-    <div class="hero-collage" aria-hidden="true">
-      <figure class="collage-card c1"><img src="assets/ig/rentier.jpg" alt=""></figure>
-      <figure class="collage-card c2"><img src="assets/ig/nvidia.jpg" alt=""></figure>
-      <figure class="collage-card c3"><img src="assets/ig/spacex.jpg" alt=""></figure>
-      <div class="collage-badge">
-        <span class="badge-num">56+</span>
-        <span class="badge-txt">vzdelávacích<br>príspevkov</span>
+    <div class="mobile-menu__footer">
+      <a class="btn btn--gold" href="#kontakt">Dohodnúť konzultáciu <svg class="icon icon--arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      <div class="mobile-menu__contact">
+        <a href="tel:+421917450780">+421&nbsp;917&nbsp;450&nbsp;780</a>
+        <a href="mailto:lmcapital24@gmail.com">lmcapital24@gmail.com</a>
       </div>
     </div>
   </div>
-  <div class="ticker" aria-hidden="true">
-    <div class="ticker-track">
-      <span>AKCIE <b class="up">▲</b></span><span>ETF <b class="up">▲</b></span><span>KOMODITY <b class="dn">▼</b></span>
-      <span>P/E RATIO</span><span>S&amp;P 500 <b class="up">▲</b></span><span>DIVIDENDY</span>
-      <span>ZLATO <b class="up">▲</b></span><span>NASDAQ 100 <b class="up">▲</b></span><span>RECESIA <b class="dn">▼</b></span>
-      <span>HDP</span><span>INFLÁCIA <b class="dn">▼</b></span><span>RENTIER</span>
-      <span>AKCIE <b class="up">▲</b></span><span>ETF <b class="up">▲</b></span><span>KOMODITY <b class="dn">▼</b></span>
-      <span>P/E RATIO</span><span>S&amp;P 500 <b class="up">▲</b></span><span>DIVIDENDY</span>
-      <span>ZLATO <b class="up">▲</b></span><span>NASDAQ 100 <b class="up">▲</b></span><span>RECESIA <b class="dn">▼</b></span>
-      <span>HDP</span><span>INFLÁCIA <b class="dn">▼</b></span><span>RENTIER</span>
-    </div>
-  </div>
-</section>
 
-<!-- ===== O MNE ===== -->
-<section class="section about" id="o-mne">
-  <div class="container about-inner">
-    <div class="about-photo reveal">
-      <figure class="framed">
-        <img src="assets/photo-nyse.jpg" alt="Leo Mizerák pred budovou NYSE v New Yorku">
-        <figcaption>NYSE · New York</figcaption>
-      </figure>
-      <div class="stamp" aria-hidden="true">LM</div>
-    </div>
-    <div class="about-copy reveal">
-      <p class="section-eyebrow">Kto som</p>
-      <h2 class="section-title">Ahoj, som <span class="gold-text">Leo</span> — a verím, že investovať dokáže každý</h2>
-      <p>Investovanie nie je kasíno ani veda pre vyvolených. Je to remeslo, ktoré sa dá naučiť.
-        Na Instagrame denne prekladám svet financií do ľudskej reči — od P/E ratia cez ECB až po to,
-        prečo trading nie je investovanie.</p>
-      <p>Mojím cieľom je, aby si peniazom rozumel, nie aby si sa ich bál. Bezpečnosť tvojich
-        investícií je na prvom mieste, preto sa vyhýbam špekuláciám a stavím na tradičné,
-        historicky overené stratégie a dlhodobé budovanie majetku.</p>
-      <ul class="check-list">
-        <li>Vzdelávam zrozumiteľne — bez zbytočného žargónu</li>
-        <li>Investujem dlhodobo — žiadne rýchle zbohatnutie</li>
-        <li>Ku každému pristupujem individuálne</li>
-      </ul>
-      <a href="#kontakt" class="btn btn-navy">Zoznámme sa <span class="arr">→</span></a>
-    </div>
-  </div>
-</section>
-
-<!-- ===== NEWSLETTER ===== -->
-<section class="newsletter">
-  <div class="container newsletter-inner reveal">
-    <div class="newsletter-copy">
-      <h2>Investičné pohľady a tipy —<br><span class="gold-text">pravidelne do tvojho mailu</span></h2>
-      <p>Newsletter LM Capital ti pomôže investovať s chladnou hlavou: čo sa deje na trhoch,
-        čo to znamená pre teba a čomu sa radšej vyhnúť.</p>
-    </div>
-    <form class="newsletter-form" data-form="newsletter" novalidate>
-      <label for="nl-email">Napíš svoj e-mail:</label>
-      <div class="input-row">
-        <input type="email" id="nl-email" name="email" placeholder="email@email.sk" required>
-        <button type="submit" class="btn btn-gold">Odoberať newsletter</button>
-      </div>
-      <p class="form-note">Tvoje osobné údaje spracúvame za účelom zasielania newslettera.
-        Viac informácií nájdeš v <a href="#">zásadách ochrany osobných údajov</a>.</p>
-    </form>
-  </div>
-</section>
-
-<!-- ===== SLUŽBY ===== -->
-<section class="section services" id="sluzby">
-  <div class="container">
-    <div class="section-head reveal">
-      <p class="section-eyebrow">Služby</p>
-      <h2 class="section-title">S čím ti pomôžem</h2>
-      <p class="section-sub">Od prvého zainvestovaného eura až po dlhodobú stratégiu budovania majetku.</p>
-    </div>
-    <div class="cards-grid">
-      <article class="card reveal">
-        <div class="card-icon"><svg viewBox="0 0 24 24"><path d="M3 20h18M5 20V9l4 3 4-6 4 4 2-2v12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-        <h3>Investičný plán na mieru</h3>
-        <p>Zmapujeme tvoju situáciu a ciele a nastavíme stratégiu, ktorá dáva zmysel pre tvoj život — nie pre cudzie portfólio.</p>
-        <a href="#kontakt" class="card-link">Mám záujem <span class="arr">↗</span></a>
-      </article>
-      <article class="card reveal">
-        <div class="card-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 7.5v9M9.5 9.8c0-1 1.1-1.8 2.5-1.8s2.5.8 2.5 1.8-1 1.6-2.5 2c-1.5.4-2.5 1-2.5 2s1.1 1.8 2.5 1.8 2.5-.8 2.5-1.8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></div>
-        <h3>Pravidelné investovanie</h3>
-        <p>Aj malá suma mesačne dokáže veľké veci. Nastavíme pravidelné investovanie, ktoré zvládne každý rozpočet.</p>
-        <a href="#kontakt" class="card-link">Mám záujem <span class="arr">↗</span></a>
-      </article>
-      <article class="card reveal">
-        <div class="card-icon"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3 9h18M8 4v5M16 4v5M7 14h4M7 17h7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></div>
-        <h3>ETF a indexové portfóliá</h3>
-        <p>Jednoduchosť poráža expertov. Diverzifikované portfóliá postavené na overených indexových fondoch.</p>
-        <a href="#kontakt" class="card-link">Mám záujem <span class="arr">↗</span></a>
-      </article>
-      <article class="card reveal">
-        <div class="card-icon"><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 7.5-8 9-4.5-1.5-8-4-8-9V6z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M8.5 12l2.5 2.5 4.5-4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-        <h3>Ochrana pred infláciou</h3>
-        <p>Peniaze na účte v tichosti strácajú hodnotu. Ukážem ti, ako ich pred infláciou ochrániť a nechať pracovať.</p>
-        <a href="#kontakt" class="card-link">Mám záujem <span class="arr">↗</span></a>
-      </article>
-      <article class="card reveal">
-        <div class="card-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 7v5l3.5 2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-        <h3>Renta a dôchodok</h3>
-        <p>Rentier nepracuje pre peniaze — peniaze pracujú pre neho. Pripravíme plán pasívneho príjmu na neskôr.</p>
-        <a href="#kontakt" class="card-link">Mám záujem <span class="arr">↗</span></a>
-      </article>
-      <article class="card reveal">
-        <div class="card-icon"><svg viewBox="0 0 24 24"><path d="M4 19V6.5A2.5 2.5 0 016.5 4H20v13H6.5A2.5 2.5 0 004 19zm0 0a2.5 2.5 0 002.5 2.5H20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M9 9h7M9 12h5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></div>
-        <h3>Vzdelávanie a mentoring</h3>
-        <p>Chceš investovať sám, ale nevieš, kde začať? Naučím ťa základy aj pokročilé princípy — 1:1 a tvojím tempom.</p>
-        <a href="#kontakt" class="card-link">Mám záujem <span class="arr">↗</span></a>
-      </article>
-    </div>
-  </div>
-</section>
-
-<!-- ===== E-BOOK ===== -->
-<section class="ebook">
-  <div class="container ebook-inner reveal">
-    <div class="ebook-copy">
-      <p class="section-eyebrow eyebrow-light">E-book zadarmo</p>
-      <h2>Ako začať investovať<br><span class="gold-text">úplne od nuly?</span></h2>
-      <p>Prvé kroky, najčastejšie chyby a jednoduchý plán, s ktorým začneš ešte tento mesiac —
-        aj keby si mal začať so 100 € mesačne.</p>
-      <form class="ebook-form" data-form="ebook" novalidate>
-        <input type="email" name="email" placeholder="Tvoj e-mail" aria-label="Tvoj e-mail" required>
-        <button type="submit" class="btn btn-gold">Mám záujem o e-book <span class="arr">→</span></button>
-      </form>
-    </div>
-    <div class="ebook-visual" aria-hidden="true">
-      <div class="book">
-        <div class="book-inner">
-          <span class="book-brand">LM CAPITAL</span>
-          <strong>AKO ZAČAŤ<br>INVESTOVAŤ<br>OD NULY</strong>
-          <span class="book-author">Leo Mizerák</span>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ===== STATS ===== -->
-<section class="stats">
-  <div class="container stats-grid">
-    <div class="stat reveal"><strong>56+</strong><span>vzdelávacích príspevkov</span></div>
-    <div class="stat reveal"><strong>100&nbsp;€</strong><span>stačí na štart mesačne</span></div>
-    <div class="stat reveal"><strong>1:1</strong><span>osobný prístup ku každému</span></div>
-    <div class="stat reveal"><strong>0</strong><span>špekulácií a rýchlych tipov</span></div>
-  </div>
-</section>
-
-<!-- ===== PRÍSTUP ===== -->
-<section class="section approach" id="pristup">
-  <div class="container">
-    <div class="section-head reveal">
-      <p class="section-eyebrow">Môj prístup</p>
-      <h2 class="section-title">Na čom si zakladám</h2>
-      <p class="section-sub">Pravidlá, ktoré platia v každom počasí na trhoch.</p>
-    </div>
-    <ol class="principles">
-      <li class="reveal"><span class="p-num">01</span><div><h3>Bezpečnosť na prvom mieste</h3><p>Najskôr chránime, čo máš — až potom rastieme. Riziko musí byť vždy pod kontrolou.</p></div></li>
-      <li class="reveal"><span class="p-num">02</span><div><h3>Žiadne špekulácie</h3><p>Trading nie je investovanie. Nestaviam na tipy, páku ani časovanie trhu.</p></div></li>
-      <li class="reveal"><span class="p-num">03</span><div><h3>Dlhodobý horizont</h3><p>Čas na trhu poráža časovanie trhu. Zložené úročenie potrebuje roky, nie dni.</p></div></li>
-      <li class="reveal"><span class="p-num">04</span><div><h3>Transparentnosť a kontrola</h3><p>Vždy vieš, kde tvoje peniaze sú, čo robia a koľko to stojí. Žiadne skryté poplatky.</p></div></li>
-      <li class="reveal"><span class="p-num">05</span><div><h3>Historicky overené investície</h3><p>Akcie, dlhopisy, indexy — triedy aktív, ktoré prežili každú krízu posledného storočia.</p></div></li>
+  <nav class="chapters" aria-label="Kapitoly stránky">
+    <ol role="list">
+      <li><a href="#uvod"><span>Úvod</span></a></li>
+      <li><a href="#o-nas"><span>O nás</span></a></li>
+      <li><a href="#sluzby"><span>Služby</span></a></li>
+      <li><a href="#pribeh"><span>Príbeh</span></a></li>
+      <li><a href="#z-dialky"><span>Z diaľky</span></a></li>
+      <li><a href="#sila-casu"><span>Sila času</span></a></li>
+      <li><a href="#test"><span>Test disciplíny</span></a></li>
+      <li><a href="#kontakt"><span>Kontakt</span></a></li>
     </ol>
-  </div>
-</section>
+  </nav>
 
-<!-- ===== REFERENCIE ===== -->
-<section class="section testimonials" id="referencie">
-  <div class="container">
-    <div class="section-head reveal">
-      <p class="section-eyebrow">Referencie</p>
-      <h2 class="section-title">Čo hovoria klienti</h2>
-    </div>
-    <div class="testi-grid">
-      <blockquote class="testi reveal">
-        <p>„Roky som sa bál investovať, lebo som tomu nerozumel. Leo mi to vysvetlil tak,
-          že to konečne dáva zmysel — a dnes investujem každý mesiac."</p>
-        <footer><strong>Marek</strong><span>28 · IT špecialista</span></footer>
-      </blockquote>
-      <blockquote class="testi reveal">
-        <p>„Oceňujem, že mi nikto nesľuboval zázraky. Dostala som jasný plán,
-          rozumiem každému kroku a peniaze mám konečne pod kontrolou."</p>
-        <footer><strong>Katarína</strong><span>34 · marketingová manažérka</span></footer>
-      </blockquote>
-      <blockquote class="testi reveal">
-        <p>„Začal som so 100 € mesačne popri škole. Najviac mi dalo, že ma Leo naučil
-          rozmýšľať dlhodobo a nepanikáriť pri každom poklese."</p>
-        <footer><strong>Tomáš</strong><span>23 · študent</span></footer>
-      </blockquote>
-    </div>
-  </div>
-</section>
-
-<!-- ===== INSTAGRAM ===== -->
-<section class="section insta" id="instagram">
-  <div class="container">
-    <div class="section-head reveal">
-      <p class="section-eyebrow">Instagram</p>
-      <h2 class="section-title">Najnovšie zo sveta investícií</h2>
-      <p class="section-sub">Každý týždeň nové vzdelávacie príspevky — zrozumiteľne a s humorom.</p>
-    </div>
-    <div class="insta-grid reveal">
-      <a href="https://www.instagram.com/lm_capital_/" target="_blank" rel="noopener" class="insta-item"><img src="assets/ig/rentier.jpg" alt="Kto je rentier?" loading="lazy"><span class="insta-overlay">Zobraziť na Instagrame</span></a>
-      <a href="https://www.instagram.com/lm_capital_/" target="_blank" rel="noopener" class="insta-item"><img src="assets/ig/ecb.jpg" alt="Európska centrálna banka" loading="lazy"><span class="insta-overlay">Zobraziť na Instagrame</span></a>
-      <a href="https://www.instagram.com/lm_capital_/" target="_blank" rel="noopener" class="insta-item"><img src="assets/ig/pe-ratio.jpg" alt="P/E ratio" loading="lazy"><span class="insta-overlay">Zobraziť na Instagrame</span></a>
-      <a href="https://www.instagram.com/lm_capital_/" target="_blank" rel="noopener" class="insta-item"><img src="assets/ig/buffett.jpg" alt="Warren Buffett vs. profesionáli" loading="lazy"><span class="insta-overlay">Zobraziť na Instagrame</span></a>
-      <a href="https://www.instagram.com/lm_capital_/" target="_blank" rel="noopener" class="insta-item"><img src="assets/ig/recesia.jpg" alt="Čo je recesia?" loading="lazy"><span class="insta-overlay">Zobraziť na Instagrame</span></a>
-      <a href="https://www.instagram.com/lm_capital_/" target="_blank" rel="noopener" class="insta-item"><img src="assets/ig/sp500.jpg" alt="S&P 500 prekročil 7000" loading="lazy"><span class="insta-overlay">Zobraziť na Instagrame</span></a>
-      <a href="https://www.instagram.com/lm_capital_/" target="_blank" rel="noopener" class="insta-item"><img src="assets/ig/fear-greed.jpg" alt="Fear & Greed index" loading="lazy"><span class="insta-overlay">Zobraziť na Instagrame</span></a>
-      <a href="https://www.instagram.com/lm_capital_/" target="_blank" rel="noopener" class="insta-item"><img src="assets/ig/mzdy.jpg" alt="Priemerná mesačná mzda v EÚ" loading="lazy"><span class="insta-overlay">Zobraziť na Instagrame</span></a>
-    </div>
-    <div class="center reveal">
-      <a href="https://www.instagram.com/lm_capital_/" target="_blank" rel="noopener" class="btn btn-navy btn-lg">
-        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.6" cy="6.4" r="1.2" fill="currentColor" stroke="none"/></svg>
-        Sledovať @lm_capital_
-      </a>
-    </div>
-  </div>
-</section>
-
-<!-- ===== KONTAKT ===== -->
-<section class="contact" id="kontakt">
-  <div class="container contact-inner">
-    <div class="contact-copy reveal">
-      <p class="section-eyebrow eyebrow-light">Kontakt</p>
-      <h2>Poďme sa porozprávať<br><span class="gold-text">o tvojich peniazoch</span></h2>
-      <p>Napíš mi, s čím potrebuješ pomôcť. Ozvem sa ti čo najskôr a nezáväzne
-        prejdeme tvoju situáciu — po ľudsky, bez nátlaku.</p>
-      <ul class="contact-list">
-        <li>
-          <span class="c-ico">✉</span>
-          <div><strong>E-mail</strong><a href="mailto:lmcapital24@gmail.com">lmcapital24@gmail.com</a></div>
-        </li>
-        <li>
-          <span class="c-ico">◎</span>
-          <div><strong>Instagram</strong><a href="https://www.instagram.com/lm_capital_/" target="_blank" rel="noopener">@lm_capital_</a></div>
-        </li>
-        <li>
-          <span class="c-ico">⏱</span>
-          <div><strong>Odpoveď</strong><span>zvyčajne do 24 hodín</span></div>
-        </li>
-      </ul>
-    </div>
-    <form class="contact-form reveal" data-form="contact" novalidate>
-      <div class="field-row">
-        <div class="field">
-          <label for="cf-name">Meno a priezvisko</label>
-          <input type="text" id="cf-name" name="name" placeholder="Ján Novák" required>
+  <main id="obsah">
+    <!-- ============ Úvod ============ -->
+    <section class="hero stage-section" id="uvod" aria-labelledby="hero-title">
+      <div class="container hero__inner">
+        <div class="hero__content">
+          <p class="eyebrow" data-hero style="--h:0">Správa a investovanie majetku</p>
+          <h1 class="hero__title" id="hero-title">
+            <span class="line"><span data-hero-line style="--h:1">Váš majetok.</span></span>
+            <span class="line"><em data-hero-line style="--h:2">Naša disciplína.</em></span>
+          </h1>
+          <p class="hero__lead" data-hero style="--h:4">LMCapital je spoločnosť, ktorá sa venuje správe a investovaniu majetku klientov. Pripravíme vám investičný plán na mieru a postaráme sa o vaše portfólio – osobne, prehľadne a s dlhodobým horizontom.</p>
+          <div class="hero__actions" data-hero style="--h:5">
+            <a class="btn btn--gold" href="#kontakt" data-magnetic>Dohodnúť konzultáciu <svg class="icon icon--arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+            <a class="btn btn--ghost" href="sluzby.html">Naše služby</a>
+          </div>
+          <p class="hero__note" data-hero style="--h:6"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Úvodné stretnutie je nezáväzné – osobne alebo online.</p>
         </div>
-        <div class="field">
-          <label for="cf-phone">Telefón</label>
-          <input type="tel" id="cf-phone" name="phone" placeholder="+421 900 000 000">
+        <div class="hero__space" aria-hidden="true">
+          <div class="hero__visual hero__fallback">
+            <div class="emblem" data-tilt>
+            <div class="emblem__halo"></div>
+            <div class="emblem__outline"></div>
+            <div class="emblem__arch">
+              <div class="emblem__dots"></div>
+              <div class="emblem__mark">
+                <img src="assets/img/brand/monogram.svg" alt="" width="278" height="225">
+                <span class="emblem__shine"></span>
+              </div>
+              <div class="emblem__word"><img src="assets/img/brand/wordmark.svg" alt="" width="852" height="79"></div>
+              <div class="ornament"><span></span><span></span><span></span></div>
+            </div>
+          </div>
+          </div>
         </div>
       </div>
-      <div class="field">
-        <label for="cf-email">E-mail</label>
-        <input type="email" id="cf-email" name="email" placeholder="email@email.sk" required>
+      <div class="container hero__stats" data-hero style="--h:7">
+        <ul class="stats" role="list">
+          <li class="stat">
+            <span class="stat__value"><span data-count="40">40</span><span class="plus">+</span></span>
+            <span class="stat__label">klientov, ktorým pomáhame s investovaním</span>
+          </li>
+          <li class="stat">
+            <span class="stat__value"><span data-count="100000">100&nbsp;000</span><span class="unit">€</span><span class="plus">+</span></span>
+            <span class="stat__label">majetku klientov v našej starostlivosti</span>
+          </li>
+          <li class="stat">
+            <span class="stat__value stat__value--word"><span class="gold-text">Osobne</span></span>
+            <span class="stat__label">individuálny prístup ku každému klientovi</span>
+          </li>
+        </ul>
       </div>
-      <div class="field">
-        <label for="cf-msg">Správa</label>
-        <textarea id="cf-msg" name="message" rows="5" placeholder="S čím ti môžem pomôcť?" required></textarea>
+    </section>
+
+    <!-- ============ Hluk vs. disciplína ============ -->
+    <section class="act stage-section" id="hluk" aria-labelledby="hluk-title" data-act="noise">
+      <div class="act__pin">
+        <div class="container act__inner">
+          <p class="eyebrow act__eyebrow">Hluk vs. disciplína</p>
+          <h2 class="sr-only" id="hluk-title">Hluk vs. disciplína</h2>
+          <div class="act__captions">
+            <p class="act__caption" data-step="0"><span class="act__kicker">Každý deň</span>Tisíce správ, grafov a&nbsp;názorov.</p>
+            <p class="act__caption" data-step="1"><span class="act__kicker">Pravda je</span>Väčšina z&nbsp;nich je len <em>šum</em>.</p>
+            <p class="act__caption" data-step="2"><span class="act__kicker">Náš prístup</span>Disciplína z&nbsp;neho robí <em>plán</em>.</p>
+          </div>
+          <div class="act__progress" aria-hidden="true"><span></span></div>
+        </div>
       </div>
-      <p class="form-note">Tvoje osobné údaje spracúvame za účelom vybavenia tvojej požiadavky.
-        Viac informácií nájdeš v <a href="#">zásadách ochrany osobných údajov</a>.</p>
-      <button type="submit" class="btn btn-gold btn-lg btn-block">Odoslať správu <span class="arr">→</span></button>
-    </form>
-  </div>
-</section>
+    </section>
 
-<!-- ===== FOOTER ===== -->
-<footer class="site-footer">
-  <div class="container footer-inner">
-    <div class="footer-brand">
-      <a href="#top" class="brand">
-        <img src="assets/logo.jpg" alt="LM Capital logo" class="brand-logo">
-        <span class="brand-name">LM&nbsp;<em>CAPITAL</em></span>
-      </a>
-      <p>Trhy netreba poraziť.<br>Stačí im rozumieť.</p>
-    </div>
-    <div class="footer-col">
-      <h4>Menu</h4>
-      <a href="#o-mne">O mne</a>
-      <a href="#sluzby">Služby</a>
-      <a href="#pristup">Môj prístup</a>
-      <a href="#referencie">Referencie</a>
-      <a href="#kontakt">Kontakt</a>
-    </div>
-    <div class="footer-col">
-      <h4>Kontakt</h4>
-      <a href="mailto:lmcapital24@gmail.com">lmcapital24@gmail.com</a>
-      <a href="https://www.instagram.com/lm_capital_/" target="_blank" rel="noopener">Instagram — @lm_capital_</a>
-    </div>
-    <div class="footer-col">
-      <h4>Právne</h4>
-      <a href="#">Ochrana osobných údajov</a>
-      <a href="#">Zásady používania cookies</a>
-    </div>
-  </div>
-  <div class="container footer-bottom">
-    <p>© 2026 LM Capital · Leo Mizerák. Všetky práva vyhradené.</p>
-    <p class="disclaimer">Obsah tejto stránky má výlučne vzdelávací a informačný charakter a nepredstavuje investičné odporúčanie.</p>
-  </div>
-</footer>
+    <!-- ============ O nás ============ -->
+    <section class="section theme-light" id="o-nas" aria-labelledby="o-nas-title">
+      <div class="container">
+        <div class="about__grid">
+          <div data-reveal>
+            <p class="eyebrow">O nás</p>
+            <h2 class="h2" id="o-nas-title">Majetok sa buduje roky, <em>nie týždne.</em></h2>
+          </div>
+          <div class="about__body" data-reveal style="--d:1">
+            <p class="lead">LMCapital s.&nbsp;r.&nbsp;o. je spoločnosť, ktorá sa venuje správe a investovaniu majetku klientov. Pomáhame jednotlivcom, rodinám aj podnikateľom zhodnocovať ich prostriedky rozumne, prehľadne a v súlade s ich životnými cieľmi.</p>
+            <p>Veríme, že úspešné investovanie nestojí na rýchlych ziskoch ani na honbe za každou novinkou. Stojí na jasnom pláne, disciplíne a trpezlivosti – na hodnotách, ktoré sa osvedčili na ihrisku aj na finančných trhoch.</p>
+            <a class="link-arrow" href="#o-mne">Spoznajte zakladateľa <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          </div>
+        </div>
 
-<div class="toast" id="toast" role="status" aria-live="polite"></div>
+        <ul class="principles" role="list">
+          <li class="principle" data-reveal>
+            <span class="principle__icon"><svg class="icon" aria-hidden="true"><use href="#i-user"/></svg></span>
+            <span class="principle__num" aria-hidden="true">01</span>
+            <h3 class="principle__title">Osobný prístup</h3>
+            <p class="principle__text">Žiadne univerzálne riešenia. Každý plán vychádza z vašich cieľov, možností a vzťahu k riziku.</p>
+          </li>
+          <li class="principle" data-reveal style="--d:1">
+            <span class="principle__icon"><svg class="icon" aria-hidden="true"><use href="#i-eye"/></svg></span>
+            <span class="principle__num" aria-hidden="true">02</span>
+            <h3 class="principle__title">Transparentnosť</h3>
+            <p class="principle__text">Vždy viete, do čoho investujete, prečo a za akých podmienok. Náklady vysvetľujeme vopred a zrozumiteľne.</p>
+          </li>
+          <li class="principle" data-reveal style="--d:2">
+            <span class="principle__icon"><svg class="icon" aria-hidden="true"><use href="#i-sigma"/></svg></span>
+            <span class="principle__num" aria-hidden="true">03</span>
+            <h3 class="principle__title">Analytický prístup</h3>
+            <p class="principle__text">Rozhodnutia opierame o dáta, matematiku a overené princípy – nie o emócie a titulky.</p>
+          </li>
+          <li class="principle" data-reveal style="--d:3">
+            <span class="principle__icon"><svg class="icon" aria-hidden="true"><use href="#i-horizon"/></svg></span>
+            <span class="principle__num" aria-hidden="true">04</span>
+            <h3 class="principle__title">Dlhodobý horizont</h3>
+            <p class="principle__text">S výkyvmi trhu počítame vopred. Preto nás nevyvedú z plánu – a ani vás.</p>
+          </li>
+        </ul>
+      </div>
+    </section>
 
-<script src="js/main.js"></script>
+    <!-- ============ Služby ============ -->
+    <section class="section theme-dark stage-section" id="sluzby" aria-labelledby="sluzby-title">
+      <div class="container">
+        <div class="section-head">
+          <div data-reveal>
+            <p class="eyebrow">Naše služby</p>
+            <h2 class="h2" id="sluzby-title">Od prvého plánu po <em>dlhodobú starostlivosť</em></h2>
+          </div>
+          <div class="section-head__aside" data-reveal style="--d:1">
+            <p>Ponúkame komplexné služby v oblasti investovania. Každú z nich prispôsobíme vašej situácii, cieľom a časovému horizontu.</p>
+            <a class="btn btn--ghost" href="sluzby.html">Všetky služby <svg class="icon icon--arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          </div>
+        </div>
+
+        <div class="service-grid">
+          <a class="service-card" href="sluzby.html#investicne-plany" data-reveal data-glow>
+            <span class="service-card__top">
+              <span class="service-card__num">01</span>
+              <span class="service-card__arrow" aria-hidden="true"><svg class="icon"><use href="#i-diag"/></svg></span>
+            </span>
+            <h3 class="service-card__title">Investičné plány na mieru</h3>
+            <p class="service-card__text">Plán postavený na vašich cieľoch, časovom horizonte a vzťahu k riziku – pre jednorazové aj pravidelné investovanie.</p>
+            <span class="service-card__ghost" aria-hidden="true">01</span>
+          </a>
+          <a class="service-card" href="sluzby.html#investicne-strategie" data-reveal data-glow style="--d:1">
+            <span class="service-card__top">
+              <span class="service-card__num">02</span>
+              <span class="service-card__arrow" aria-hidden="true"><svg class="icon"><use href="#i-diag"/></svg></span>
+            </span>
+            <h3 class="service-card__title">Investičné stratégie</h3>
+            <p class="service-card__text">Premyslené a diverzifikované stratégie, ktoré dávajú zmysel dlhodobo – nie iba pri dnešných titulkoch.</p>
+            <span class="service-card__ghost" aria-hidden="true">02</span>
+          </a>
+          <a class="service-card" href="sluzby.html#sprava-portfolia" data-reveal data-glow>
+            <span class="service-card__top">
+              <span class="service-card__num">03</span>
+              <span class="service-card__arrow" aria-hidden="true"><svg class="icon"><use href="#i-diag"/></svg></span>
+            </span>
+            <h3 class="service-card__title">Správa a starostlivosť o&nbsp;portfólio</h3>
+            <p class="service-card__text">Vaše portfólio priebežne sledujeme, pravidelne vyhodnocujeme a včas navrhujeme potrebné úpravy.</p>
+            <span class="service-card__ghost" aria-hidden="true">03</span>
+          </a>
+          <a class="service-card" href="sluzby.html#wealth-management" data-reveal data-glow style="--d:1">
+            <span class="service-card__top">
+              <span class="service-card__num">04</span>
+              <span class="service-card__arrow" aria-hidden="true"><svg class="icon"><use href="#i-diag"/></svg></span>
+            </span>
+            <h3 class="service-card__title">Wealth management</h3>
+            <p class="service-card__text">Komplexný pohľad na váš majetok a jeho dlhodobé budovanie – všetko v rámci jedného partnerstva.</p>
+            <span class="service-card__ghost" aria-hidden="true">04</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ Príbeh zakladateľa ============ -->
+    <section class="act stage-section" id="pribeh" aria-labelledby="pribeh-title" data-act="story">
+      <div class="act__pin">
+        <div class="container act__inner act__inner--story">
+          <p class="eyebrow act__eyebrow">Príbeh zakladateľa</p>
+          <h2 class="sr-only" id="pribeh-title">Príbeh zakladateľa</h2>
+          <ol class="act__captions" role="list">
+            <li class="act__caption" data-step="0"><span class="act__kicker">15 rokov</span>Financiám a&nbsp;investovaniu sa venujem od svojich 15 rokov.</li>
+            <li class="act__caption" data-step="1"><span class="act__kicker">16 rokov</span>Od detstva futbal. V&nbsp;16 rokoch profesionálna zmluva.</li>
+            <li class="act__caption act__caption--clubs" data-step="2"><span class="act__kicker">Kariéra</span>DAC Dunajská Streda · MFK Ružomberok · FC&nbsp;Nitra · FC&nbsp;Petržalka<small>Mládežnícky reprezentant Slovenska</small></li>
+            <li class="act__caption act__caption--injury" data-step="3"><span class="act__kicker">Zlom</span>Potom prišlo vážne zranenie. Roztrhnutý predný skrížený väz.</li>
+            <li class="act__caption" data-step="4"><span class="act__kicker">Nová cesta</span>Koniec jednej kariéry. Začiatok vízie: <em>LMCapital</em>.</li>
+          </ol>
+          <div class="act__progress" aria-hidden="true"><span></span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ O mne ============ -->
+    <section class="section theme-light" id="o-mne" aria-labelledby="o-mne-title">
+      <div class="container">
+        <div class="founder__grid">
+          <div class="founder__media" data-reveal>
+            <figure class="portrait">
+              <div class="portrait__art">
+                <div class="portrait__frame">
+                  <!-- Fotografia: nahraďte blok .portrait__placeholder značkou
+                       <img src="assets/img/leopold-mizerak.jpg" alt="Leopold Mizerák" width="800" height="1000"> -->
+                  <div class="portrait__placeholder" aria-hidden="true">
+                    <img src="assets/img/brand/monogram.svg" alt="" width="278" height="225">
+                    <span class="ornament"><span></span><span></span><span></span></span>
+                  </div>
+                </div>
+              </div>
+              <figcaption class="portrait__caption">
+                <strong>Leopold Mizerák</strong>
+                <span>Zakladateľ a konateľ<br>LMCapital s.&nbsp;r.&nbsp;o.</span>
+              </figcaption>
+            </figure>
+          </div>
+
+          <div class="founder__content">
+            <p class="eyebrow" data-reveal>O mne</p>
+            <h2 class="h2" id="o-mne-title" data-reveal style="--d:1">Od futbalového ihriska <em>k svetu investícií</em></h2>
+            <div class="story">
+              <p class="story__intro" data-reveal>Volám sa <strong>Leopold Mizerák</strong> a&nbsp;som zakladateľom <strong>LMCapital s.&nbsp;r.&nbsp;o.</strong></p>
+              <p data-reveal>Financiám a investovaniu sa venujem od svojich 15 rokov. Za ten čas sa z pôvodného záujmu postupne stala moja vášeň a oblasť, ktorej sa chcem venovať dlhodobo a profesionálne. Dnes študujem <strong>finančnú a ekonomickú matematiku na Univerzite Komenského v Bratislave</strong>, kde si svoje praktické skúsenosti ďalej rozširujem o ekonomické, finančné a matematické základy.</p>
+              <p data-reveal>Moja cesta však nezačala pri financiách. Od detstva som sa venoval futbalu. V 16 rokoch som podpísal profesionálnu zmluvu – pôsobil som v kluboch <strong>DAC Dunajská Streda, MFK Ružomberok, FC Nitra a FC Petržalka</strong> a bol som tiež mládežníckym reprezentantom Slovenska.</p>
+              <p class="story__pull" data-reveal>Futbal ma naučil hodnotám, ktoré dnes prenášam aj do sveta investovania – <strong>disciplíne, trpezlivosti, konzistentnosti a schopnosti pracovať na dlhodobom cieli</strong>.</p>
+              <p data-reveal>Moju športovú kariéru prerušilo vážne zranenie, pri ktorom som si roztrhol predný skrížený väz. Táto situácia ma prinútila prehodnotiť svoju ďalšiu cestu a rozhodnúť sa, kam chcem smerovať. Práve v tomto období sa moja dlhoročná vášeň pre investovanie začala meniť na konkrétnu víziu. Z tejto vízie vzniklo LMCapital.</p>
+            </div>
+            <div class="story__sign" data-reveal>
+              <img src="assets/img/brand/monogram.svg" alt="" width="278" height="225">
+              <div><strong>Leopold Mizerák</strong>Zakladateľ LMCapital</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ Hodnoty ============ -->
+    <section class="section theme-dark values-band stage-section" id="hodnoty" aria-labelledby="hodnoty-title">
+      <div class="container">
+        <h2 class="sr-only" id="hodnoty-title">Hodnoty, na ktorých staviame</h2>
+        <figure class="quote" data-reveal>
+          <span class="ornament" aria-hidden="true"><span></span><span></span><span></span></span>
+          <blockquote>
+            <p>„Futbal ma naučil hodnotám, ktoré dnes prenášam aj do sveta investovania.“</p>
+          </blockquote>
+          <figcaption>Leopold Mizerák, zakladateľ</figcaption>
+        </figure>
+        <ul class="values" role="list">
+          <li class="value" data-reveal>
+            <span class="value__num">01</span>
+            <h3 class="value__title">Disciplína</h3>
+            <p class="value__text">Na ihrisku aj na trhu rozhoduje dodržiavanie plánu, nie momentálna nálada.</p>
+          </li>
+          <li class="value" data-reveal style="--d:1">
+            <span class="value__num">02</span>
+            <h3 class="value__title">Trpezlivosť</h3>
+            <p class="value__text">Výsledky neprichádzajú zo dňa na deň. Hodnota sa buduje postupne.</p>
+          </li>
+          <li class="value" data-reveal style="--d:2">
+            <span class="value__num">03</span>
+            <h3 class="value__title">Konzistentnosť</h3>
+            <p class="value__text">Pravidelná práca a systém prinášajú viac ako jednorazové výstrely.</p>
+          </li>
+          <li class="value" data-reveal style="--d:3">
+            <span class="value__num">04</span>
+            <h3 class="value__title">Dlhodobý cieľ</h3>
+            <p class="value__text">Veľké ciele sa dosahujú krok za krokom – sezónu po sezóne.</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ============ Pohľad z diaľky ============ -->
+    <section class="act act--zoom" id="z-dialky" aria-labelledby="zoom-title">
+      <div class="act__pin">
+        <div class="zoom">
+          <div class="container zoom__head">
+            <p class="eyebrow">Pohľad z diaľky</p>
+            <h2 class="h2" id="zoom-title">Z&nbsp;blízka chaos. <em>Z&nbsp;diaľky trend.</em></h2>
+          </div>
+          <div class="zoom__stage">
+            <canvas class="zoom__canvas" aria-hidden="true"></canvas>
+            <div class="zoom__overlay" aria-hidden="true">
+              <p class="zoom__range" data-zoom-range>10/2007 – 3/2009</p>
+              <p class="zoom__big" data-zoom-big>−51 %</p>
+            </div>
+          </div>
+          <div class="container zoom__captions">
+            <p class="zoom__caption" data-step="0"><strong>Finančná kríza 2008.</strong> Za 17&nbsp;mesiacov index S&amp;P&nbsp;500 klesol o&nbsp;51&nbsp;%. Z&nbsp;blízka to vyzeralo ako koniec sveta.</p>
+            <p class="zoom__caption" data-step="1"><strong>2005 – 2014.</strong> V&nbsp;marci 2013 bol index opäť nad predkrízovým maximom.</p>
+            <p class="zoom__caption" data-step="2"><strong>1990 – 2026.</strong> Dot-com bublina, finančná kríza, pandémia. Z&nbsp;diaľky sa každá kríza mení na vlnku.</p>
+            <p class="zoom__caption" data-step="3"><strong>1871 – 2026.</strong> Viac ako 150&nbsp;rokov histórie. Čas strávený na trhu je dôležitejší ako snaha trafiť správny okamih.</p>
+          </div>
+          <p class="container zoom__note">Index S&amp;P Composite / S&amp;P&nbsp;500, mesačné priemery, nominálne hodnoty bez dividend, v poslednom kroku logaritmická mierka. Zdroj: Robert J. Shiller. Historický vývoj nie je zárukou budúcich výnosov.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ Sila času ============ -->
+    <section class="section theme-light" id="sila-casu" aria-labelledby="calc-title">
+      <div class="container">
+        <div class="section-head">
+          <div data-reveal>
+            <p class="eyebrow">Sila času</p>
+            <h2 class="h2" id="calc-title">Čo dokáže <em>pravidelnosť</em>?</h2>
+          </div>
+          <div class="section-head__aside" data-reveal style="--d:1">
+            <p>Posuňte ukazovatele a pozrite sa, ako by mohol rásť pravidelne investovaný majetok pri rôznych modelových scenároch.</p>
+          </div>
+        </div>
+        <div class="calc" data-reveal>
+          <div class="calc__controls" id="calc-form" role="group" aria-label="Modelová kalkulačka">
+            <div class="calc__field">
+              <div class="calc__label"><label for="c-monthly">Mesačný vklad</label><output id="c-monthly-out" for="c-monthly">200 €</output></div>
+              <input class="range" type="range" id="c-monthly" name="monthly" min="25" max="2000" step="25" value="200">
+            </div>
+            <div class="calc__field">
+              <div class="calc__label"><label for="c-initial">Počiatočný vklad</label><output id="c-initial-out" for="c-initial">1 000 €</output></div>
+              <input class="range" type="range" id="c-initial" name="initial" min="0" max="50000" step="500" value="1000">
+            </div>
+            <div class="calc__field">
+              <div class="calc__label"><label for="c-years">Investičný horizont</label><output id="c-years-out" for="c-years">20 rokov</output></div>
+              <input class="range" type="range" id="c-years" name="years" min="1" max="40" step="1" value="20">
+            </div>
+            <fieldset class="calc__field calc__scenarios">
+              <legend class="calc__label">Modelové zhodnotenie p.&nbsp;a.</legend>
+              <div class="chips">
+                <label class="chip"><input type="radio" name="rate" value="3"><span>3&nbsp;%<small>opatrný</small></span></label>
+                <label class="chip"><input type="radio" name="rate" value="5" checked><span>5&nbsp;%<small>vyvážený</small></span></label>
+                <label class="chip"><input type="radio" name="rate" value="7"><span>7&nbsp;%<small>dynamický</small></span></label>
+              </div>
+            </fieldset>
+          </div>
+          <div class="calc__result">
+            <p class="calc__result-label">Modelová hodnota o&nbsp;<span data-calc-years>20 rokov</span></p>
+            <p class="calc__total"><span data-calc-total>84 919 €</span></p>
+            <dl class="calc__split">
+              <div><dt><i class="dot dot--dep"></i>Vaše vklady</dt><dd data-calc-dep>49 000 €</dd></div>
+              <div><dt><i class="dot dot--gain"></i>Modelové zhodnotenie</dt><dd data-calc-gain>35 919 €</dd></div>
+            </dl>
+            <canvas class="calc__chart" aria-hidden="true"></canvas>
+            <p class="sr-only" aria-live="polite" data-calc-live></p>
+            <div class="calc__cta">
+              <a class="btn btn--dark" href="#kontakt" data-calc-cta data-magnetic>Chcem takýto plán <svg class="icon icon--arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+              <span class="calc__cta-note">Hodnoty sa prenesú do správy vo formulári.</span>
+            </div>
+            <p class="calc__note">Modelový výpočet s konštantným ročným zhodnotením, mesačnými vkladmi a bez poplatkov a daní. Nejde o prognózu ani prísľub výnosu. Hodnota investícií môže kolísať.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ Test disciplíny ============ -->
+    <section class="section theme-dark game-section" id="test" aria-labelledby="game-title">
+      <div class="container">
+        <div class="section-head">
+          <div data-reveal>
+            <p class="eyebrow">Test disciplíny</p>
+            <h2 class="h2" id="game-title">Vydržali by ste <em>20&nbsp;rokov</em> na trhu?</h2>
+          </div>
+          <div class="section-head__aside" data-reveal style="--d:1">
+            <p>Simulácia 20 rokov na trhu za necelú minútu. Kým držíte zlatý bod, ste investovaný. Trh sa vás bude snažiť striasť – najviac vtedy, keď bude najhoršie.</p>
+          </div>
+        </div>
+        <div class="game" data-state="idle" data-reveal>
+          <div class="game__hud">
+            <div class="game__stat"><span class="game__stat-label">Rok</span><span class="game__stat-value" data-game-year>0 / 20</span></div>
+            <div class="game__stat"><span class="game__stat-label">Vaše portfólio</span><span class="game__stat-value" data-game-you>10 000 €</span></div>
+            <div class="game__stat"><span class="game__stat-label">Disciplinovaný investor</span><span class="game__stat-value" data-game-hold>10 000 €</span></div>
+            <div class="game__stat game__stat--time"><span class="game__stat-label">Čas na trhu</span><span class="game__stat-value" data-game-time>–</span></div>
+          </div>
+          <div class="game__screen" data-cursor="Hrať">
+            <canvas class="game__canvas" aria-hidden="true"></canvas>
+            <p class="game__news" data-game-news aria-live="polite"></p>
+            <div class="game__overlay game__overlay--start">
+              <p class="game__overlay-kicker">Začínate s&nbsp;10&nbsp;000&nbsp;€ v&nbsp;akciovom indexe</p>
+              <p class="game__overlay-title">Dokážete sa <em>udržať</em> na trhu?</p>
+              <ol class="game__rules">
+                <li>Chyťte zlatý bod myšou alebo prstom a&nbsp;nepúšťajte ho.</li>
+                <li>Kým ho držíte, ste investovaný. Keď ho pustíte, predali ste.</li>
+                <li>Víťazí disciplína: čo najviac času na trhu.</li>
+              </ol>
+              <button class="btn btn--gold" type="button" data-game-start data-magnetic>Spustiť test <svg class="icon" aria-hidden="true"><use href="#i-play"/></svg></button>
+            </div>
+            <div class="game__overlay game__overlay--pause" hidden>
+              <p class="game__overlay-kicker">Hra je pozastavená</p>
+              <p class="game__overlay-title">Trh na vás počká.</p>
+              <button class="btn btn--gold" type="button" data-game-resume>Pokračovať <svg class="icon" aria-hidden="true"><use href="#i-play"/></svg></button>
+            </div>
+            <div class="game__overlay game__overlay--end" hidden>
+              <p class="game__overlay-kicker">Výsledok po 20 rokoch</p>
+              <p class="game__overlay-title" data-game-verdict></p>
+              <dl class="game__results">
+                <div><dt>Váš výsledok</dt><dd data-game-res-you></dd></div>
+                <div><dt>Disciplinovaný investor</dt><dd data-game-res-hold></dd></div>
+                <div><dt>Čas na trhu</dt><dd data-game-res-time></dd></div>
+              </dl>
+              <p class="game__lesson" data-game-lesson></p>
+              <div class="game__end-actions">
+                <button class="btn btn--gold" type="button" data-game-restart>Skúsiť znova <svg class="icon" aria-hidden="true"><use href="#i-replay"/></svg></button>
+                <a class="btn btn--ghost" href="#kontakt">Nechať disciplínu na nás</a>
+              </div>
+            </div>
+          </div>
+          <div class="game__controls">
+            <p class="game__legend"><span><i class="dot dot--you"></i>Na trhu</span><span><i class="dot dot--out"></i>Mimo trhu</span></p>
+            <p class="game__hint">Na dosiahnutie titulu Majster disciplíny potrebujete aspoň 98,5&nbsp;% času na trhu.</p>
+          </div>
+          <p class="game__note">Zjednodušená simulácia s náhodne generovaným vývojom trhu. Nejde o skutočné dáta ani investičné odporúčanie.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ Instagram ============ -->
+    <section class="section theme-dark" id="instagram" aria-labelledby="insta-title">
+      <div class="container">
+        <div class="section-head section-head--center" data-reveal>
+          <p class="eyebrow">Instagram @lm_capital_</p>
+          <h2 class="h2" id="insta-title">Investovanie <em>zrozumiteľne</em></h2>
+          <p>Na Instagrame vysvetľujem svet financií jednoducho a bez zbytočného žargónu – od ukazovateľa P/E cez recesiu až po aktuálne dianie na trhoch.</p>
+          <a class="btn btn--ghost" href="https://www.instagram.com/lm_capital_/" target="_blank" rel="noopener">Sledovať @lm_capital_ <svg class="icon" aria-hidden="true"><use href="#i-instagram"/></svg></a>
+        </div>
+        <ul class="insta-grid" role="list" data-reveal>
+          <li>
+            <a class="insta-post" href="https://www.instagram.com/lm_capital_/" target="_blank" rel="noopener">
+              <img src="assets/img/instagram/pe-ratio.webp" alt="Príspevok na Instagrame: P/E ratio – koľko investori platia za 1 € zisku" width="640" height="640" loading="lazy" decoding="async">
+              <span class="insta-post__label" aria-hidden="true"><svg class="icon"><use href="#i-instagram"/></svg>P/E ratio</span>
+            </a>
+          </li>
+          <li>
+            <a class="insta-post" href="https://www.instagram.com/lm_capital_/" target="_blank" rel="noopener">
+              <img src="assets/img/instagram/recesia.webp" alt="Príspevok na Instagrame: Čo je recesia?" width="640" height="640" loading="lazy" decoding="async">
+              <span class="insta-post__label" aria-hidden="true"><svg class="icon"><use href="#i-instagram"/></svg>Čo je recesia?</span>
+            </a>
+          </li>
+          <li>
+            <a class="insta-post" href="https://www.instagram.com/lm_capital_/" target="_blank" rel="noopener">
+              <img src="assets/img/instagram/fear-greed.webp" alt="Príspevok na Instagrame: Čo je to Fear &amp; Greed index?" width="640" height="640" loading="lazy" decoding="async">
+              <span class="insta-post__label" aria-hidden="true"><svg class="icon"><use href="#i-instagram"/></svg>Fear &amp; Greed index</span>
+            </a>
+          </li>
+          <li>
+            <a class="insta-post" href="https://www.instagram.com/lm_capital_/" target="_blank" rel="noopener">
+              <img src="assets/img/instagram/mzdy.webp" alt="Príspevok na Instagrame: Priemerná mesačná mzda v krajinách EÚ" width="640" height="640" loading="lazy" decoding="async">
+              <span class="insta-post__label" aria-hidden="true"><svg class="icon"><use href="#i-instagram"/></svg>Mzdy v krajinách EÚ</span>
+            </a>
+          </li>
+          <li>
+            <a class="insta-post" href="https://www.instagram.com/lm_capital_/" target="_blank" rel="noopener">
+              <img src="assets/img/instagram/sp500.webp" alt="Príspevok na Instagrame: S&amp;P 500 prvýkrát nad 7000 bodmi" width="640" height="640" loading="lazy" decoding="async">
+              <span class="insta-post__label" aria-hidden="true"><svg class="icon"><use href="#i-instagram"/></svg>S&amp;P 500 nad 7000</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ============ Kontakt ============ -->
+    <section class="section theme-light" id="kontakt" aria-labelledby="kontakt-title">
+      <div class="container contact__grid">
+        <div class="contact__intro">
+          <p class="eyebrow" data-reveal>Kontakt</p>
+          <h2 class="h2" id="kontakt-title" data-reveal style="--d:1">Poďme sa porozprávať o&nbsp;<em>vašich cieľoch</em></h2>
+          <p data-reveal style="--d:2">Zavolajte mi, napíšte e-mail alebo vyplňte formulár. Ozvem sa vám a dohodneme si termín úvodného stretnutia – osobne alebo online.</p>
+
+          <div class="contact-card" data-reveal style="--d:3">
+            <div class="contact-card__person">
+              <span class="contact-card__avatar"><img src="assets/img/brand/monogram.svg" alt="" width="278" height="225"></span>
+              <div>
+                <p class="contact-card__name">Leopold Mizerák</p>
+                <p class="contact-card__role">Zakladateľ LMCapital s.&nbsp;r.&nbsp;o.</p>
+              </div>
+            </div>
+            <ul class="contact-list" role="list">
+              <li class="contact-item">
+                <span class="contact-item__icon" aria-hidden="true"><svg class="icon"><use href="#i-phone"/></svg></span>
+                <span class="contact-item__body">
+                  <span class="contact-item__label">Telefón</span>
+                  <a class="contact-item__value" href="tel:+421917450780">+421&nbsp;917&nbsp;450&nbsp;780</a>
+                </span>
+                <button class="copy-btn" type="button" data-copy="+421 917 450 780" aria-label="Kopírovať telefónne číslo"><svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg></button>
+              </li>
+              <li class="contact-item">
+                <span class="contact-item__icon" aria-hidden="true"><svg class="icon"><use href="#i-mail"/></svg></span>
+                <span class="contact-item__body">
+                  <span class="contact-item__label">E-mail</span>
+                  <a class="contact-item__value" href="mailto:lmcapital24@gmail.com">lmcapital24@gmail.com</a>
+                </span>
+                <button class="copy-btn" type="button" data-copy="lmcapital24@gmail.com" aria-label="Kopírovať e-mailovú adresu"><svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg></button>
+              </li>
+              <li class="contact-item">
+                <span class="contact-item__icon" aria-hidden="true"><svg class="icon"><use href="#i-instagram"/></svg></span>
+                <span class="contact-item__body">
+                  <span class="contact-item__label">Instagram</span>
+                  <a class="contact-item__value" href="https://www.instagram.com/lm_capital_/" target="_blank" rel="noopener">@lm_capital_</a>
+                </span>
+              </li>
+            </ul>
+            <div class="contact-card__actions">
+              <a class="btn btn--gold btn--sm" href="tel:+421917450780"><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg>Zavolať</a>
+              <a class="btn btn--ghost btn--sm" href="assets/leopold-mizerak.vcf" download><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg>Uložiť kontakt</a>
+            </div>
+            <p class="contact-card__legal">LMCapital s.&nbsp;r.&nbsp;o. · IČO 57&nbsp;814&nbsp;082 · Perecká ul. 2968/16, 934&nbsp;05 Levice</p>
+          </div>
+        </div>
+
+        <div class="form-card" data-reveal style="--d:2">
+          <form id="contact-form" novalidate>
+            <h3 class="form-card__title">Nezáväzná správa</h3>
+            <p class="form-card__sub">Napíšte pár slov o tom, čo riešite. Ozvem sa vám čo najskôr.</p>
+            <div class="form-grid">
+              <div class="field">
+                <label for="f-name">Meno a priezvisko <span class="req" aria-hidden="true">*</span></label>
+                <input class="input" id="f-name" name="name" type="text" autocomplete="name" required aria-describedby="f-name-err" placeholder="Vaše meno">
+                <span class="field__error" id="f-name-err" aria-live="polite"></span>
+              </div>
+              <div class="field">
+                <label for="f-email">E-mail <span class="req" aria-hidden="true">*</span></label>
+                <input class="input" id="f-email" name="email" type="email" autocomplete="email" inputmode="email" required aria-describedby="f-email-err" placeholder="vas@email.sk">
+                <span class="field__error" id="f-email-err" aria-live="polite"></span>
+              </div>
+              <div class="field">
+                <label for="f-phone">Telefón <span class="opt">(nepovinné)</span></label>
+                <input class="input" id="f-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="+421 9xx xxx xxx">
+              </div>
+              <div class="field">
+                <label for="f-topic">Čo vás zaujíma?</label>
+                <select class="input" id="f-topic" name="topic">
+                  <option value="">Vyberte oblasť</option>
+                  <option>Investičný plán na mieru</option>
+                  <option>Investičné stratégie</option>
+                  <option>Správa a starostlivosť o portfólio</option>
+                  <option>Wealth management</option>
+                  <option>Zatiaľ neviem, chcem sa poradiť</option>
+                </select>
+              </div>
+              <div class="field field--full">
+                <label for="f-msg">Vaša správa <span class="req" aria-hidden="true">*</span></label>
+                <textarea class="input" id="f-msg" name="message" rows="5" required aria-describedby="f-msg-err" placeholder="Napríklad: Chcem začať pravidelne investovať a hľadám niekoho, kto mi pomôže nastaviť plán."></textarea>
+                <span class="field__error" id="f-msg-err" aria-live="polite"></span>
+              </div>
+            </div>
+            <p class="form-note">Po kliknutí na „Odoslať správu“ sa otvorí váš e-mailový program s&nbsp;pripravenou správou. Údaje použijeme len na odpoveď na vašu požiadavku. Viac v&nbsp;časti <button class="motion-toggle" type="button" data-motion-toggle aria-pressed="true">Animácie: zapnuté</button>
+          <a href="ochrana-osobnych-udajov.html">Ochrana osobných údajov</a>.</p>
+            <div class="form-actions">
+              <button class="btn btn--dark" type="submit">Odoslať správu <svg class="icon icon--arrow" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+              <span class="form-actions__alt">alebo volajte <a href="tel:+421917450780">+421&nbsp;917&nbsp;450&nbsp;780</a></span>
+            </div>
+          </form>
+          <div class="form-success" id="form-success" tabindex="-1" role="status">
+            <span class="form-success__icon" aria-hidden="true"><svg class="icon"><use href="#i-check"/></svg></span>
+            <h3>Takmer hotovo</h3>
+            <p>Vo vašom e-mailovom programe sa otvorila pripravená správa – stačí ju odoslať. Ak sa neotvorila, napíšte priamo na <a href="mailto:lmcapital24@gmail.com">lmcapital24@gmail.com</a> alebo zavolajte na <a href="tel:+421917450780">+421&nbsp;917&nbsp;450&nbsp;780</a>.</p>
+            <button class="btn btn--line btn--sm" type="button" data-form-reset>Upraviť správu</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <img class="footer__watermark" src="assets/img/brand/monogram.svg" alt="" aria-hidden="true" width="278" height="225">
+    <div class="container">
+      <div class="footer__top">
+        <div class="footer__brand">
+          <img src="assets/img/brand/logo-stacked.svg" alt="LMCapital" width="868" height="468">
+          <p>Správa a investovanie majetku klientov – s osobným prístupom, transparentne a s dlhodobým horizontom.</p>
+        </div>
+        <nav aria-label="Navigácia v pätičke">
+          <p class="footer__title">Navigácia</p>
+          <ul class="footer__links" role="list">
+            <li><a href="./">Domov</a></li>
+            <li><a href="#o-nas">O nás</a></li>
+            <li><a href="sluzby.html">Služby</a></li>
+            <li><a href="#o-mne">O mne</a></li>
+            <li><a href="#kontakt">Kontakt</a></li>
+          </ul>
+        </nav>
+        <nav aria-label="Služby v pätičke">
+          <p class="footer__title">Služby</p>
+          <ul class="footer__links" role="list">
+            <li><a href="sluzby.html#investicne-plany">Investičné plány na mieru</a></li>
+            <li><a href="sluzby.html#investicne-strategie">Investičné stratégie</a></li>
+            <li><a href="sluzby.html#sprava-portfolia">Správa portfólia</a></li>
+            <li><a href="sluzby.html#wealth-management">Wealth management</a></li>
+          </ul>
+        </nav>
+        <div>
+          <p class="footer__title">Kontakt</p>
+          <ul class="footer__links" role="list">
+            <li><a href="tel:+421917450780">+421&nbsp;917&nbsp;450&nbsp;780</a></li>
+            <li><a href="mailto:lmcapital24@gmail.com">lmcapital24@gmail.com</a></li>
+            <li><a href="https://www.instagram.com/lm_capital_/" target="_blank" rel="noopener">Instagram @lm_capital_</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer__legal">
+        <p><strong>LMCapital s.&nbsp;r.&nbsp;o.</strong> · Perecká ul. 2968/16, 934&nbsp;05 Levice · IČO: 57&nbsp;814&nbsp;082 · Zapísaná v Obchodnom registri Okresného súdu Nitra, oddiel: Sro, vložka č. 71244/N</p>
+        <p>Informácie na tejto webovej stránke majú výlučne informatívny charakter a nepredstavujú investičné odporúčanie ani ponuku na kúpu či predaj finančných nástrojov. Investovanie je spojené s rizikom. Hodnota investície môže klesať aj stúpať a návratnosť pôvodne investovanej sumy nie je zaručená. Výnosy dosiahnuté v minulosti nie sú zárukou budúcich výnosov.</p>
+      </div>
+      <div class="footer__bottom">
+        <p>© <span data-year>2026</span> LMCapital s.&nbsp;r.&nbsp;o. Všetky práva vyhradené.</p>
+        <nav aria-label="Právne informácie">
+          <a href="ochrana-osobnych-udajov.html">Ochrana osobných údajov</a>
+          <a class="social-btn" href="https://www.instagram.com/lm_capital_/" target="_blank" rel="noopener" aria-label="LMCapital na Instagrame"><svg class="icon" aria-hidden="true"><use href="#i-instagram"/></svg></a>
+        </nav>
+      </div>
+      <div class="footer__giant" aria-hidden="true"><img src="assets/img/brand/wordmark.svg" alt="" width="852" height="79" loading="lazy"></div>
+    </div>
+  </footer>
+
+  <div class="mobile-cta" role="region" aria-label="Rýchly kontakt">
+    <a class="btn btn--ghost mobile-cta__call" href="tel:+421917450780" aria-label="Zavolať na +421 917 450 780"><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg></a>
+    <a class="btn btn--gold" href="#kontakt">Dohodnúť konzultáciu</a>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span data-toast-text></span></div>
 </body>
 </html>

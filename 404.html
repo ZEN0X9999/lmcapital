@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <!-- GitHub Pages zobrazí túto stránku pre akúkoľvek neexistujúcu adresu (aj vnorenú).
+       Pevná základná cesta platí už pre predbežné načítanie súborov prehliadačom. -->
+  <base href="/lmcapital/">
+  <script>
+    (function () {
+      // mimo /lmcapital/ (napr. lokálny server alebo vlastná doména) je základom koreň webu
+      if (location.pathname.indexOf('/lmcapital/') !== 0) document.querySelector('base').href = '/';
+      var pref = null;
+      try { pref = localStorage.getItem('lm-motion'); } catch (e) {}
+      if (pref ? pref === 'off' : window.matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('reduce-motion');
+    })();
+  </script>
+  <title>Stránka sa nenašla | LMCapital</title>
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#151c27">
+  <link rel="icon" href="favicon.ico" sizes="48x48">
+  <link rel="icon" href="assets/img/brand/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+  <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false" style="position:absolute;width:0;height:0;overflow:hidden">
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h16M14 6l6 6-6 6"/></symbol>
+  </svg>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="brand" href="./" aria-label="LMCapital – úvodná stránka">
+        <img class="brand__mono" src="assets/img/brand/monogram.svg" alt="" width="278" height="225">
+        <img class="brand__word" src="assets/img/brand/wordmark.svg" alt="" width="852" height="79">
+      </a>
+    </div>
+  </header>
+
+  <main class="notfound">
+    <div class="bg-layer" aria-hidden="true">
+      <div class="bg-layer__base"></div>
+      <div class="bg-layer__dots"></div>
+      <div class="bg-layer__beam"></div>
+      <div class="bg-layer__grain"></div>
+    </div>
+    <div>
+      <p class="notfound__code gold-text" data-anim style="--d:0">404</p>
+      <h1 class="h2" data-anim style="--d:1">Túto stránku sme <em class="gold-text">nenašli</em></h1>
+      <p data-anim style="--d:2">Stránka, ktorú hľadáte, neexistuje alebo bola presunutá. Pokračujte na úvodnú stránku alebo si pozrite naše služby.</p>
+      <div class="notfound__actions" data-anim style="--d:3">
+        <a class="btn btn--gold" href="./">Späť na úvod <svg class="icon icon--arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        <a class="btn btn--ghost" href="sluzby.html">Naše služby</a>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

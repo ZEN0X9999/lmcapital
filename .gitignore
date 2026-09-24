@@ -1,1 +1,4 @@
+node_modules/
 .DS_Store
+# pôvodná stránka – len lokálne, nepublikuje sa
+oldPageDontLook/
