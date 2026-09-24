@@ -245,26 +245,6 @@ export class Sound {
       case 'tick':
         this.tone({ f0: 2100, dur: 0.03, peak: 0.03 });
         break;
-      case 'heartbeat':
-        this.tone({ f0: 58, f1: 44, dur: 0.16, peak: 0.45, attack: 0.004 });
-        this.tone({ f0: 55, f1: 42, dur: 0.14, peak: 0.32, attack: 0.004, at: 0.22 });
-        break;
-      case 'crash':
-        this.noiseBurst({ dur: 1.0, f0: 1800, f1: 160, q: 0.8, peak: 0.2, type: 'lowpass' });
-        this.tone({ f0: 220, f1: 70, dur: 1.0, type: 'sawtooth', peak: 0.06 });
-        break;
-      case 'sell':
-        this.tone({ f0: 660, f1: 392, dur: 0.22, type: 'triangle', peak: 0.12 });
-        break;
-      case 'buy':
-        this.tone({ f0: 392, f1: 660, dur: 0.22, type: 'triangle', peak: 0.12 });
-        break;
-      case 'start':
-        [62, 69, 74].forEach((m, i) => this.playBell(m, this.ctx.currentTime + i * 0.08, 0.06));
-        break;
-      case 'chime':
-        [74, 77, 81, 86].forEach((m, i) => this.playBell(m, this.ctx.currentTime + i * 0.11, 0.08));
-        break;
       default:
     }
   }

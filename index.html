@@ -108,8 +108,6 @@
     <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></symbol>
     <symbol id="i-sigma" viewBox="0 0 24 24"><path d="M18 5H6l6.5 7L6 19h12"/></symbol>
     <symbol id="i-horizon" viewBox="0 0 24 24"><path d="M2.5 17.5h19M6 21h12M7 17.5a5 5 0 0 1 10 0M12 4v3M4.9 8.9 7 11M19.1 8.9 17 11"/></symbol>
-      <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.5v13l10-6.5z" fill="currentColor" stroke="none"/></symbol>
-    <symbol id="i-replay" viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.4-5.7M4 4v4.5h4.5"/></symbol>
     <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 4v16M6 14l6 6 6-6"/></symbol>
   </svg>
 
@@ -151,8 +149,7 @@
       <a class="mobile-menu__link" style="--i:1" href="sluzby.html">Služby <small>02</small></a>
       <a class="mobile-menu__link" style="--i:2" href="#pribeh">O mne <small>03</small></a>
       <a class="mobile-menu__link" style="--i:3" href="#sila-casu">Sila času <small>04</small></a>
-      <a class="mobile-menu__link" style="--i:4" href="#test">Test disciplíny <small>05</small></a>
-      <a class="mobile-menu__link" style="--i:5" href="#kontakt">Kontakt <small>06</small></a>
+      <a class="mobile-menu__link" style="--i:4" href="#kontakt">Kontakt <small>05</small></a>
     </nav>
     <div class="mobile-menu__footer">
       <a class="btn btn--gold" href="#kontakt">Dohodnúť konzultáciu <svg class="icon icon--arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a>
@@ -171,7 +168,6 @@
       <li><a href="#pribeh"><span>Príbeh</span></a></li>
       <li><a href="#z-dialky"><span>Z diaľky</span></a></li>
       <li><a href="#sila-casu"><span>Sila času</span></a></li>
-      <li><a href="#test"><span>Test disciplíny</span></a></li>
       <li><a href="#kontakt"><span>Kontakt</span></a></li>
     </ol>
   </nav>
@@ -516,67 +512,6 @@
             </div>
             <p class="calc__note">Modelový výpočet s konštantným ročným zhodnotením, mesačnými vkladmi a bez poplatkov a daní. Nejde o prognózu ani prísľub výnosu. Hodnota investícií môže kolísať.</p>
           </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ============ Test disciplíny ============ -->
-    <section class="section theme-dark game-section" id="test" aria-labelledby="game-title">
-      <div class="container">
-        <div class="section-head">
-          <div data-reveal>
-            <p class="eyebrow">Test disciplíny</p>
-            <h2 class="h2" id="game-title">Vydržali by ste <em>20&nbsp;rokov</em> na trhu?</h2>
-          </div>
-          <div class="section-head__aside" data-reveal style="--d:1">
-            <p>Simulácia 20 rokov na trhu za necelú minútu. Kým držíte zlatý bod, ste investovaný. Trh sa vás bude snažiť striasť – najviac vtedy, keď bude najhoršie.</p>
-          </div>
-        </div>
-        <div class="game" data-state="idle" data-reveal>
-          <div class="game__hud">
-            <div class="game__stat"><span class="game__stat-label">Rok</span><span class="game__stat-value" data-game-year>0 / 20</span></div>
-            <div class="game__stat"><span class="game__stat-label">Vaše portfólio</span><span class="game__stat-value" data-game-you>10 000 €</span></div>
-            <div class="game__stat"><span class="game__stat-label">Disciplinovaný investor</span><span class="game__stat-value" data-game-hold>10 000 €</span></div>
-            <div class="game__stat game__stat--time"><span class="game__stat-label">Čas na trhu</span><span class="game__stat-value" data-game-time>–</span></div>
-          </div>
-          <div class="game__screen" data-cursor="Hrať">
-            <canvas class="game__canvas" aria-hidden="true"></canvas>
-            <p class="game__news" data-game-news aria-live="polite"></p>
-            <div class="game__overlay game__overlay--start">
-              <p class="game__overlay-kicker">Začínate s&nbsp;10&nbsp;000&nbsp;€ v&nbsp;akciovom indexe</p>
-              <p class="game__overlay-title">Dokážete sa <em>udržať</em> na trhu?</p>
-              <ol class="game__rules">
-                <li>Chyťte zlatý bod myšou alebo prstom a&nbsp;nepúšťajte ho.</li>
-                <li>Kým ho držíte, ste investovaný. Keď ho pustíte, predali ste.</li>
-                <li>Víťazí disciplína: čo najviac času na trhu.</li>
-              </ol>
-              <button class="btn btn--gold" type="button" data-game-start data-magnetic>Spustiť test <svg class="icon" aria-hidden="true"><use href="#i-play"/></svg></button>
-            </div>
-            <div class="game__overlay game__overlay--pause" hidden>
-              <p class="game__overlay-kicker">Hra je pozastavená</p>
-              <p class="game__overlay-title">Trh na vás počká.</p>
-              <button class="btn btn--gold" type="button" data-game-resume>Pokračovať <svg class="icon" aria-hidden="true"><use href="#i-play"/></svg></button>
-            </div>
-            <div class="game__overlay game__overlay--end" hidden>
-              <p class="game__overlay-kicker">Výsledok po 20 rokoch</p>
-              <p class="game__overlay-title" data-game-verdict></p>
-              <dl class="game__results">
-                <div><dt>Váš výsledok</dt><dd data-game-res-you></dd></div>
-                <div><dt>Disciplinovaný investor</dt><dd data-game-res-hold></dd></div>
-                <div><dt>Čas na trhu</dt><dd data-game-res-time></dd></div>
-              </dl>
-              <p class="game__lesson" data-game-lesson></p>
-              <div class="game__end-actions">
-                <button class="btn btn--gold" type="button" data-game-restart>Skúsiť znova <svg class="icon" aria-hidden="true"><use href="#i-replay"/></svg></button>
-                <a class="btn btn--ghost" href="#kontakt">Nechať disciplínu na nás</a>
-              </div>
-            </div>
-          </div>
-          <div class="game__controls">
-            <p class="game__legend"><span><i class="dot dot--you"></i>Na trhu</span><span><i class="dot dot--out"></i>Mimo trhu</span></p>
-            <p class="game__hint">Na dosiahnutie titulu Majster disciplíny potrebujete aspoň 98,5&nbsp;% času na trhu.</p>
-          </div>
-          <p class="game__note">Zjednodušená simulácia s náhodne generovaným vývojom trhu. Nejde o skutočné dáta ani investičné odporúčanie.</p>
         </div>
       </div>
     </section>

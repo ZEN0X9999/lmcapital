@@ -48,10 +48,9 @@ async function home() {
   // bez ?intro sa obsah zobrazí hneď a 3D logo sa zloží z častíc, keď je scéna pripravená
   if (!fullIntro) reveal();
 
-  const [{ initZoom }, { initCalculator }, { initGame }] = await Promise.all([
+  const [{ initZoom }, { initCalculator }] = await Promise.all([
     import('./sections/zoom.js'),
     import('./sections/calculator.js'),
-    import('./sections/game.js'),
   ]);
 
   let stageApi = null;
@@ -107,7 +106,6 @@ async function home() {
 
   await initZoom({ reduce, sound });
   initCalculator({ basics, scrollTo, sound, reduce });
-  initGame({ sound, reduce });
   initSplitHeadings({ reduce });
   ScrollTrigger.sort();
   ScrollTrigger.refresh();

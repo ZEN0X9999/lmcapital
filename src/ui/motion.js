@@ -73,7 +73,6 @@ export function initCursor() {
     const inter = t && t.closest('a, button, input, select, textarea, label, summary, [role="button"]');
     const light = t && t.closest('.theme-light');
     el.classList.toggle('is-light', Boolean(light));
-    el.classList.toggle('is-hidden', Boolean(t && t.closest('.game[data-state="running"] .game__screen')));
     if (labelled !== current) {
       current = labelled;
       label.textContent = labelled ? labelled.dataset.cursor : '';

@@ -237,7 +237,7 @@ export function initBasics({ reduce, scrollTo }) {
       });
       update();
     });
-    $$('#kontakt, .cta-band, .site-footer, #test, .act').forEach((el) => bio.observe(el));
+    $$('#kontakt, .cta-band, .site-footer, .act').forEach((el) => bio.observe(el));
   }
 
   /* Rok */

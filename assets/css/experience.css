@@ -403,84 +403,11 @@ main, .site-footer { position: relative; z-index: 1; }
 .dot { display: inline-block; width: 0.6rem; height: 0.6rem; border-radius: 50%; flex: none; }
 .dot--dep { background: #7f6a4b; }
 .dot--gain { background: var(--gold-200); box-shadow: 0 0 10px rgba(239, 208, 149, 0.8); }
-.dot--you { background: #e9c98c; box-shadow: 0 0 10px rgba(233, 201, 140, 0.8); }
 .calc__chart { width: 100%; height: clamp(11rem, 22vw, 15rem); display: block; margin: 0.4rem 0 1.4rem; }
 .calc__cta { display: flex; flex-wrap: wrap; align-items: center; gap: 0.8rem 1.2rem; margin-top: auto; }
 .calc__cta .btn--dark { background: var(--gold-grad); color: var(--navy-900); }
 .calc__cta-note { font-size: 0.8rem; color: var(--on-dark-faint); }
 .calc__note { margin: 1.2rem 0 0; font-size: 0.74rem; line-height: 1.6; color: var(--on-dark-faint); }
-
-/* ---- Hra „Test disciplíny“ -------------------------------------------- */
-.game { display: grid; gap: 1rem; }
-.game__hud { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1px; border: 1px solid var(--line-gold); border-radius: var(--radius); overflow: hidden; background: var(--line-gold); }
-.game__stat { display: grid; gap: 0.3rem; padding: 1rem 1.2rem; background: rgba(15, 21, 30, 0.96); }
-.game__stat-label { display: flex; align-items: center; gap: 0.5rem; font-size: 0.68rem; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: var(--on-dark-faint); }
-.game__stat-value { font-family: var(--font-display); font-size: clamp(1.5rem, 1.2rem + 1vw, 2.1rem); font-weight: 600; line-height: 1.1; font-variant-numeric: lining-nums tabular-nums; }
-
-.game__screen {
-  position: relative;
-  overflow: hidden;
-  aspect-ratio: 16 / 7;
-  min-height: 17rem;
-  border: 1px solid var(--line-gold);
-  border-radius: var(--radius-lg);
-  background:
-    radial-gradient(80% 70% at 50% 0%, rgba(214, 179, 123, 0.08), transparent 70%),
-    linear-gradient(180deg, #121925, #0c1118);
-}
-.game__canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
-.game__news {
-  position: absolute;
-  left: 1.2rem;
-  top: 1rem;
-  right: 1.2rem;
-  margin: 0;
-  font-size: 0.95rem;
-  font-weight: 700;
-  color: var(--on-dark);
-  opacity: 0;
-  transform: translateY(-6px);
-  transition: opacity 0.4s, transform 0.4s var(--ease-out);
-  pointer-events: none;
-}
-.game__news.is-visible { opacity: 1; transform: none; }
-.game__news.is-bad { color: #f09a89; }
-.game__news::before { content: "● "; font-size: 0.7em; vertical-align: 0.15em; color: currentColor; }
-.game__overlay {
-  position: absolute;
-  inset: 0;
-  display: grid;
-  place-content: center;
-  justify-items: center;
-  gap: 1rem;
-  padding: 1.5rem;
-  text-align: center;
-  background: radial-gradient(70% 70% at 50% 50%, rgba(12, 17, 24, 0.55), rgba(12, 17, 24, 0.9));
-  -webkit-backdrop-filter: blur(3px);
-  backdrop-filter: blur(3px);
-}
-.game__overlay[hidden] { display: none; }
-.game__overlay-kicker { margin: 0; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.22em; text-transform: uppercase; color: var(--gold-400); }
-.game__overlay-title { margin: 0 0 0.5rem; font-family: var(--font-display); font-size: clamp(1.9rem, 1.3rem + 2vw, 3rem); font-weight: 500; line-height: 1.1; text-wrap: balance; }
-.game__overlay-title em { font-style: italic; background: var(--gold-text); -webkit-background-clip: text; background-clip: text; color: transparent; }
-.game__hint { margin: 0; font-size: 0.8rem; color: var(--on-dark-faint); }
-.game__results { display: flex; flex-wrap: wrap; justify-content: center; gap: 1rem 3rem; margin: 0.4rem 0; }
-.game__results div { display: grid; gap: 0.3rem; }
-.game__results dt { display: flex; align-items: center; justify-content: center; gap: 0.5rem; font-size: 0.8rem; color: var(--on-dark-muted); }
-.game__results dd { margin: 0; font-family: var(--font-display); font-size: clamp(1.8rem, 1.4rem + 1.4vw, 2.6rem); font-weight: 600; font-variant-numeric: lining-nums tabular-nums; }
-.game__lesson { max-width: 36rem; margin: 0; color: var(--on-dark-muted); }
-.game__end-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.8rem; margin-top: 0.6rem; }
-.game__controls { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; }
-.game__legend { display: flex; gap: 1.4rem; margin: 0; font-size: 0.85rem; color: var(--on-dark-muted); }
-.game__legend span { display: inline-flex; align-items: center; gap: 0.5rem; }
-.game__note { margin: 0; font-size: 0.74rem; color: var(--on-dark-faint); }
-.game.is-shaking .game__screen { animation: shake 0.45s var(--ease-out); }
-@keyframes shake {
-  20% { transform: translate(-4px, 2px); }
-  40% { transform: translate(4px, -2px); }
-  60% { transform: translate(-3px, 1px); }
-  80% { transform: translate(2px, -1px); }
-}
 
 /* ---- Kapitoly (pravá navigácia) ---------------------------------------- */
 .chapters { display: none; }
@@ -576,7 +503,6 @@ main, .site-footer { position: relative; z-index: 1; }
   .cursor__label { font-size: 0.66rem; font-weight: 800; letter-spacing: 0.16em; text-transform: uppercase; color: var(--navy-900); opacity: 0; transition: opacity 0.2s; }
   .cursor.has-label .cursor__label { opacity: 1; }
   .cursor.is-light .cursor__ring { border-color: rgba(125, 95, 54, 0.55); }
-  .cursor.is-hidden .cursor__ring { opacity: 0; }
 }
 
 /* ---- Pätička: veľké logo ------------------------------------------------ */
@@ -593,7 +519,6 @@ main, .site-footer { position: relative; z-index: 1; }
   .has-stage .hero__inner { padding-top: calc(var(--header-h) + min(38vh, 22rem)); }
   .has-stage .hero { min-height: 100svh; }
   .calc { grid-template-columns: minmax(0, 1fr); }
-  .game__hud { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (min-width: 1025px) {
   .has-stage .scroll-cue { display: flex; }
@@ -601,8 +526,6 @@ main, .site-footer { position: relative; z-index: 1; }
 @media (max-width: 760px) {
   .has-stage .act__caption { font-size: clamp(1.8rem, 7.4vw, 2.4rem); }
   .has-stage .act__progress { width: 6.5rem; left: 0; right: auto; top: calc(var(--header-h) + 3.3rem); bottom: auto; }
-  .game__screen { aspect-ratio: 4 / 5; }
-  .game__controls { flex-direction: column; align-items: flex-start; }
   .zoom__stage { height: 42vh; }
   .has-gsap .zoom__captions { min-height: 7.6rem; }
   .zoom__caption { font-size: 1rem; }
@@ -884,52 +807,4 @@ main, .site-footer { position: relative; z-index: 1; }
   .brand__word { height: 0.62rem; }
   .header-actions { gap: 0.4rem; }
   .sound-toggle, .nav-toggle { width: 2.6rem; height: 2.6rem; min-height: 2.6rem; }
-}
-
-/* ---- Hra: nová mechanika „udržte sa na trhu“ ---------------------------- */
-.game__screen { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
-.game[data-state="running"] .game__screen { touch-action: none; cursor: crosshair; }
-.dot--out { background: rgba(169, 177, 189, 0.75); }
-.game__stat--time .game__stat-value { transition: color 0.2s; }
-.game[data-state="running"][data-grip="out"] .game__stat--time .game__stat-value { color: #f09a89; }
-.game__rules {
-  display: grid;
-  gap: 0.45rem;
-  max-width: 30rem;
-  margin: 0 0 0.6rem;
-  padding: 0;
-  list-style: none;
-  counter-reset: rule;
-  text-align: left;
-  font-size: 0.92rem;
-  color: var(--on-dark-muted);
-}
-.game__rules li { display: grid; grid-template-columns: 1.6rem 1fr; gap: 0.6rem; align-items: baseline; }
-.game__rules li::before {
-  counter-increment: rule;
-  content: counter(rule);
-  display: grid;
-  place-items: center;
-  width: 1.6rem;
-  height: 1.6rem;
-  border: 1px solid var(--line-gold-strong);
-  border-radius: 50%;
-  font-size: 0.72rem;
-  font-weight: 800;
-  color: var(--gold-200);
-}
-.game__hint { margin: 0; font-size: 0.8rem; color: var(--on-dark-faint); }
-.game[data-grade="master"] .game__overlay-title { background: var(--gold-text); -webkit-background-clip: text; background-clip: text; color: transparent; }
-.game__results dd { font-size: clamp(1.5rem, 1.2rem + 1vw, 2.2rem); }
-@media (max-width: 760px) {
-  .game__overlay { gap: 0.7rem; padding: 1rem; }
-  .game__rules { font-size: 0.84rem; }
-  .game__overlay--end { gap: 0.55rem; padding: 0.9rem; }
-  .game__overlay--end .game__overlay-title { margin: 0; font-size: 1.7rem; }
-  .game__results { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.4rem; width: 100%; margin: 0.1rem 0; }
-  .game__results dt { font-size: 0.66rem; line-height: 1.25; min-height: 1.7em; align-items: flex-end; }
-  .game__results dd { font-size: 1.15rem; }
-  .game__lesson { font-size: 0.8rem; line-height: 1.5; }
-  .game__end-actions { gap: 0.5rem; margin-top: 0.2rem; }
-  .game__end-actions .btn { min-height: 2.6rem; padding: 0 1.1rem; font-size: 0.7rem; }
 }
