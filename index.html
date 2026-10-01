@@ -366,12 +366,8 @@
             <figure class="portrait">
               <div class="portrait__art">
                 <div class="portrait__frame">
-                  <!-- Fotografia: nahraďte blok .portrait__placeholder značkou
-                       <img src="assets/img/leopold-mizerak.jpg" alt="Leopold Mizerák" width="800" height="1000"> -->
-                  <div class="portrait__placeholder" aria-hidden="true">
-                    <img src="assets/img/brand/monogram.svg" alt="" width="278" height="225">
-                    <span class="ornament"><span></span><span></span><span></span></span>
-                  </div>
+                  <img class="portrait__photo" src="assets/img/leopold/leopold-portret.webp" srcset="assets/img/leopold/leopold-portret-480.webp 480w, assets/img/leopold/leopold-portret.webp 800w" sizes="(max-width: 1024px) 24rem, 32vw" alt="Leopold Mizerák pri podpise profesionálnej futbalovej zmluvy" width="800" height="999" loading="lazy" decoding="async">
+                  <span class="portrait__tag">Podpis profesionálnej zmluvy</span>
                 </div>
               </div>
               <figcaption class="portrait__caption">
@@ -396,6 +392,45 @@
               <div><strong>Leopold Mizerák</strong>Zakladateľ LMCapital</div>
             </div>
           </div>
+        </div>
+
+        <div class="career">
+          <div class="career__head" data-reveal>
+            <h3 class="h3">Kariéra v&nbsp;obrazoch</h3>
+            <p>Mládežnícka reprezentácia, profesionálny futbal a&nbsp;zranenie, ktoré zmenilo smer mojej cesty.</p>
+          </div>
+          <ul class="career__strip" role="list" tabindex="0" aria-label="Kariéra v obrazoch" data-reveal>
+            <li>
+              <figure class="career__item">
+                <div class="career__img"><img src="assets/img/leopold/kariera-reprezentacia.webp" alt="Leopold Mizerák v zápase mládežníckej reprezentácie Slovenska" width="600" height="750" loading="lazy" decoding="async"></div>
+                <figcaption><span class="career__kicker">Reprezentácia</span>V drese mládežníckej reprezentácie Slovenska</figcaption>
+              </figure>
+            </li>
+            <li>
+              <figure class="career__item">
+                <div class="career__img"><img src="assets/img/leopold/kariera-satna.webp" alt="Leopold Mizerák so spoluhráčom v šatni mládežníckej reprezentácie Slovenska" width="600" height="750" loading="lazy" decoding="async"></div>
+                <figcaption><span class="career__kicker">Reprezentácia</span>Radosť v šatni so spoluhráčom</figcaption>
+              </figure>
+            </li>
+            <li>
+              <figure class="career__item">
+                <div class="career__img"><img src="assets/img/leopold/kariera-real-madrid.webp" alt="Leopold Mizerák v súboji s hráčom Realu Madrid" width="600" height="750" loading="lazy" decoding="async"></div>
+                <figcaption><span class="career__kicker">Medzinárodný zápas</span>Proti Realu Madrid</figcaption>
+              </figure>
+            </li>
+            <li>
+              <figure class="career__item">
+                <div class="career__img"><img src="assets/img/leopold/kariera-trening.webp" alt="Leopold Mizerák na tréningu" width="600" height="750" loading="lazy" decoding="async"></div>
+                <figcaption><span class="career__kicker">Tréning</span>Disciplína každý deň</figcaption>
+              </figure>
+            </li>
+            <li>
+              <figure class="career__item">
+                <div class="career__img"><img src="assets/img/leopold/kariera-zranenie.webp" alt="Leopold Mizerák v nemocnici so zraneným kolenom" width="600" height="750" loading="lazy" decoding="async"></div>
+                <figcaption><span class="career__kicker">Zlom</span>Roztrhnutý predný skrížený väz</figcaption>
+              </figure>
+            </li>
+          </ul>
         </div>
       </div>
     </section>
@@ -525,38 +560,54 @@
           <p>Na Instagrame vysvetľujem svet financií jednoducho a bez zbytočného žargónu – od ukazovateľa P/E cez recesiu až po aktuálne dianie na trhoch.</p>
           <a class="btn btn--ghost" href="https://www.instagram.com/lm_capital_/" target="_blank" rel="noopener">Sledovať @lm_capital_ <svg class="icon" aria-hidden="true"><use href="#i-instagram"/></svg></a>
         </div>
-        <ul class="insta-grid" role="list" data-reveal>
-          <li>
-            <a class="insta-post" href="https://www.instagram.com/lm_capital_/" target="_blank" rel="noopener">
-              <img src="assets/img/instagram/pe-ratio.webp" alt="Príspevok na Instagrame: P/E ratio – koľko investori platia za 1 € zisku" width="640" height="640" loading="lazy" decoding="async">
-              <span class="insta-post__label" aria-hidden="true"><svg class="icon"><use href="#i-instagram"/></svg>P/E ratio</span>
-            </a>
-          </li>
-          <li>
-            <a class="insta-post" href="https://www.instagram.com/lm_capital_/" target="_blank" rel="noopener">
-              <img src="assets/img/instagram/recesia.webp" alt="Príspevok na Instagrame: Čo je recesia?" width="640" height="640" loading="lazy" decoding="async">
-              <span class="insta-post__label" aria-hidden="true"><svg class="icon"><use href="#i-instagram"/></svg>Čo je recesia?</span>
-            </a>
-          </li>
-          <li>
-            <a class="insta-post" href="https://www.instagram.com/lm_capital_/" target="_blank" rel="noopener">
-              <img src="assets/img/instagram/fear-greed.webp" alt="Príspevok na Instagrame: Čo je to Fear &amp; Greed index?" width="640" height="640" loading="lazy" decoding="async">
-              <span class="insta-post__label" aria-hidden="true"><svg class="icon"><use href="#i-instagram"/></svg>Fear &amp; Greed index</span>
-            </a>
-          </li>
-          <li>
-            <a class="insta-post" href="https://www.instagram.com/lm_capital_/" target="_blank" rel="noopener">
-              <img src="assets/img/instagram/mzdy.webp" alt="Príspevok na Instagrame: Priemerná mesačná mzda v krajinách EÚ" width="640" height="640" loading="lazy" decoding="async">
-              <span class="insta-post__label" aria-hidden="true"><svg class="icon"><use href="#i-instagram"/></svg>Mzdy v krajinách EÚ</span>
-            </a>
-          </li>
-          <li>
-            <a class="insta-post" href="https://www.instagram.com/lm_capital_/" target="_blank" rel="noopener">
-              <img src="assets/img/instagram/sp500.webp" alt="Príspevok na Instagrame: S&amp;P 500 prvýkrát nad 7000 bodmi" width="640" height="640" loading="lazy" decoding="async">
-              <span class="insta-post__label" aria-hidden="true"><svg class="icon"><use href="#i-instagram"/></svg>S&amp;P 500 nad 7000</span>
-            </a>
-          </li>
-        </ul>
+        <div class="insta-feed" data-reveal>
+          <a class="insta-feature" href="https://www.instagram.com/lm_capital_/" target="_blank" rel="noopener">
+            <img src="assets/img/leopold/leopold-instagram.webp" srcset="assets/img/leopold/leopold-instagram-560.webp 560w, assets/img/leopold/leopold-instagram.webp 900w" sizes="(max-width: 760px) 100vw, (max-width: 1024px) 50vw, 30vw" alt="Leopold Mizerák pri strele v drese FC Nitra" width="900" height="1305" loading="lazy" decoding="async">
+            <span class="insta-feature__head" aria-hidden="true">
+              <span class="insta-feature__avatar"><img src="assets/img/leopold/leopold-portret-480.webp" alt="" width="480" height="600" loading="lazy" decoding="async"></span>
+              <span class="insta-feature__id"><strong>lm_capital_</strong><small>Leopold Mizerák</small></span>
+            </span>
+            <span class="insta-feature__foot"><span>Sledujte ma na Instagrame</span><span class="insta-feature__cta" aria-hidden="true"><svg class="icon"><use href="#i-instagram"/></svg></span></span>
+          </a>
+          <ul class="insta-grid" role="list">
+            <li>
+              <a class="insta-post" href="https://www.instagram.com/lm_capital_/" target="_blank" rel="noopener">
+                <img src="assets/img/instagram/pe-ratio.webp" alt="Príspevok na Instagrame: P/E ratio – koľko investori platia za 1 € zisku" width="640" height="640" loading="lazy" decoding="async">
+                <span class="insta-post__label" aria-hidden="true"><svg class="icon"><use href="#i-instagram"/></svg>P/E ratio</span>
+              </a>
+            </li>
+            <li>
+              <a class="insta-post insta-post--photo" href="https://www.instagram.com/lm_capital_/" target="_blank" rel="noopener">
+                <img src="assets/img/leopold/leopold-zapas.webp" alt="Leopold Mizerák s loptou počas zápasu" width="640" height="640" loading="lazy" decoding="async">
+                <span class="insta-post__label" aria-hidden="true"><svg class="icon"><use href="#i-instagram"/></svg>@lm_capital_</span>
+              </a>
+            </li>
+            <li>
+              <a class="insta-post" href="https://www.instagram.com/lm_capital_/" target="_blank" rel="noopener">
+                <img src="assets/img/instagram/recesia.webp" alt="Príspevok na Instagrame: Čo je recesia?" width="640" height="640" loading="lazy" decoding="async">
+                <span class="insta-post__label" aria-hidden="true"><svg class="icon"><use href="#i-instagram"/></svg>Čo je recesia?</span>
+              </a>
+            </li>
+            <li>
+              <a class="insta-post" href="https://www.instagram.com/lm_capital_/" target="_blank" rel="noopener">
+                <img src="assets/img/instagram/fear-greed.webp" alt="Príspevok na Instagrame: Čo je to Fear &amp; Greed index?" width="640" height="640" loading="lazy" decoding="async">
+                <span class="insta-post__label" aria-hidden="true"><svg class="icon"><use href="#i-instagram"/></svg>Fear &amp; Greed index</span>
+              </a>
+            </li>
+            <li>
+              <a class="insta-post" href="https://www.instagram.com/lm_capital_/" target="_blank" rel="noopener">
+                <img src="assets/img/instagram/mzdy.webp" alt="Príspevok na Instagrame: Priemerná mesačná mzda v krajinách EÚ" width="640" height="640" loading="lazy" decoding="async">
+                <span class="insta-post__label" aria-hidden="true"><svg class="icon"><use href="#i-instagram"/></svg>Mzdy v krajinách EÚ</span>
+              </a>
+            </li>
+            <li>
+              <a class="insta-post" href="https://www.instagram.com/lm_capital_/" target="_blank" rel="noopener">
+                <img src="assets/img/instagram/sp500.webp" alt="Príspevok na Instagrame: S&amp;P 500 prvýkrát nad 7000 bodmi" width="640" height="640" loading="lazy" decoding="async">
+                <span class="insta-post__label" aria-hidden="true"><svg class="icon"><use href="#i-instagram"/></svg>S&amp;P 500 nad 7000</span>
+              </a>
+            </li>
+          </ul>
+        </div>
       </div>
     </section>
 
