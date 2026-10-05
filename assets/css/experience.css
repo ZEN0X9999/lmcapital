@@ -822,32 +822,24 @@ main, .site-footer { position: relative; z-index: 1; }
 /* ======================================================================
    Fotografie zakladateľa: portrét, galéria kariéry, Instagram
    ====================================================================== */
-.portrait__photo { object-position: 50% 32%; }
+.portrait__photo { object-position: 50% 50%; }
+/* jemné zrno: profilová fotka je zväčšená z menšieho záberu, zrno zjemní jej mäkkosť */
+.portrait__frame::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  opacity: 0.2;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  pointer-events: none;
+}
 .portrait__frame::after {
   content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(180deg, rgba(21, 28, 39, 0) 62%, rgba(21, 28, 39, 0.55) 100%);
+  background: linear-gradient(180deg, rgba(21, 28, 39, 0) 68%, rgba(21, 28, 39, 0.4) 100%);
   pointer-events: none;
-}
-.portrait__tag {
-  position: absolute;
-  left: 50%;
-  bottom: 1.1rem;
-  z-index: 1;
-  padding: 0.45rem 0.95rem;
-  border: 1px solid rgba(239, 208, 149, 0.45);
-  border-radius: 999px;
-  background: rgba(15, 21, 30, 0.72);
-  -webkit-backdrop-filter: blur(6px);
-  backdrop-filter: blur(6px);
-  font-size: 0.68rem;
-  font-weight: 700;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  white-space: nowrap;
-  color: var(--gold-100);
-  transform: translateX(-50%);
 }
 
 .career { margin-top: clamp(4.5rem, 9vw, 8rem); }
@@ -866,8 +858,8 @@ main, .site-footer { position: relative; z-index: 1; }
   margin: 0;
   padding: 0;
   display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
-  gap: 1.1rem;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 1rem;
 }
 .career__strip li:nth-child(even) { margin-top: 2.4rem; }
 .career__item { margin: 0; }
@@ -900,11 +892,11 @@ main, .site-footer { position: relative; z-index: 1; }
 
 .insta-feed {
   display: grid;
-  grid-template-columns: minmax(0, 1.6fr) minmax(0, 3fr);
+  grid-template-columns: minmax(0, 1.6fr) minmax(0, 4fr);
   gap: 1rem;
   align-items: stretch;
 }
-.insta-feed .insta-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.insta-feed .insta-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 .insta-feed .insta-grid li:nth-child(n + 4) { display: block; }
 .insta-post--photo { border-color: var(--line-gold-strong); }
 .insta-feature {
@@ -1020,4 +1012,9 @@ main, .site-footer { position: relative; z-index: 1; }
   .insta-feed { grid-template-columns: minmax(0, 1fr); }
   .insta-feature { min-height: 0; aspect-ratio: 4 / 5; }
   .insta-feed .insta-grid { grid-template-columns: none; }
+}
+
+/* hero: po odstránení objemu majetku zostali dve položky */
+@media (min-width: 761px) {
+  .hero .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }

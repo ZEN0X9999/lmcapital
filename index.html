@@ -40,16 +40,30 @@
       var sys = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       var reduce = pref ? pref === 'off' : sys;
       if (sys && !pref) d.classList.add('motion-suggest');
-      // 3D úvod s grafom trhu len s parametrom ?intro (ukážky); inak sa logo zloží z častíc hneď
-      var full = /[?&]intro\b/.test(location.search);
+      // 3D úvod s grafom trhu sa prehrá pri každom príchode na stránku a pri jej obnovení.
+      // Bez úvodu: návrat z inej podstránky webu, tlačidlo Späť, odkaz s kotvou (#) alebo ?nointro.
+      var q = location.search;
+      var nav = (performance.getEntriesByType && performance.getEntriesByType('navigation')[0]) || null;
+      var legacy = performance.navigation ? performance.navigation.type : 0;
+      var type = nav ? nav.type : legacy === 2 ? 'back_forward' : legacy === 1 ? 'reload' : 'navigate';
+      var internal = false;
+      try {
+        var ref = document.referrer ? new URL(document.referrer) : null;
+        var base = location.pathname.replace(/[^/]*$/, '');
+        internal = !!ref && type === 'navigate' && ref.host === location.host && ref.pathname.indexOf(base) === 0;
+      } catch (e) {}
+      var full = /[?&]intro\b/.test(q) || (!/[?&]nointro\b/.test(q) && !internal && type !== 'back_forward' && location.hash.length < 2);
       if (reduce) d.classList.add('reduce-motion');
       else d.classList.add(full ? 'intro-full' : 'intro-short');
-      // poistky, ak by sa skript stránky nenačítal
+      // úvod začína vždy hore (po obnovení sa stránka nevracia na pôvodnú pozíciu)
+      if (full && !reduce) { try { history.scrollRestoration = 'manual'; } catch (e) {} }
+      // poistka: ak sa 3D scéna nestihne pripraviť, obsah sa zobrazí bez úvodu
       setTimeout(function () {
+        if (d.classList.contains('intro-running')) return;
+        d.classList.add('intro-late', 'hero-in');
         var b = document.querySelector('.boot');
-        if (b && !d.classList.contains('intro-running')) b.classList.add('is-leaving');
-      }, 12000);
-      setTimeout(function () { d.classList.add('hero-in'); }, full ? 15000 : 3000);
+        if (b) b.classList.add('is-leaving');
+      }, full ? 7000 : 3000);
     })();
   </script>
   <script type="module" src="assets/js/build/app.js"></script>
@@ -214,10 +228,6 @@
             <span class="stat__label">klientov, ktorým pomáhame s investovaním</span>
           </li>
           <li class="stat">
-            <span class="stat__value"><span data-count="100000">100&nbsp;000</span><span class="unit">€</span><span class="plus">+</span></span>
-            <span class="stat__label">majetku klientov v našej starostlivosti</span>
-          </li>
-          <li class="stat">
             <span class="stat__value stat__value--word"><span class="gold-text">Osobne</span></span>
             <span class="stat__label">individuálny prístup ku každému klientovi</span>
           </li>
@@ -366,8 +376,7 @@
             <figure class="portrait">
               <div class="portrait__art">
                 <div class="portrait__frame">
-                  <img class="portrait__photo" src="assets/img/leopold/leopold-portret.webp" srcset="assets/img/leopold/leopold-portret-480.webp 480w, assets/img/leopold/leopold-portret.webp 800w" sizes="(max-width: 1024px) 24rem, 32vw" alt="Leopold Mizerák pri podpise profesionálnej futbalovej zmluvy" width="800" height="999" loading="lazy" decoding="async">
-                  <span class="portrait__tag">Podpis profesionálnej zmluvy</span>
+                  <img class="portrait__photo" src="assets/img/leopold/leopold-profil.webp" srcset="assets/img/leopold/leopold-profil-480.webp 480w, assets/img/leopold/leopold-profil.webp 800w" sizes="(max-width: 1024px) 24rem, 32vw" alt="Leopold Mizerák, zakladateľ LMCapital" width="800" height="1000" loading="lazy" decoding="async">
                 </div>
               </div>
               <figcaption class="portrait__caption">
@@ -400,6 +409,12 @@
             <p>Mládežnícka reprezentácia, profesionálny futbal a&nbsp;zranenie, ktoré zmenilo smer mojej cesty.</p>
           </div>
           <ul class="career__strip" role="list" tabindex="0" aria-label="Kariéra v obrazoch" data-reveal>
+            <li>
+              <figure class="career__item">
+                <div class="career__img"><img src="assets/img/leopold/kariera-zmluva.webp" alt="Leopold Mizerák pri podpise profesionálnej futbalovej zmluvy" width="800" height="999" loading="lazy" decoding="async"></div>
+                <figcaption><span class="career__kicker">Profesionál</span>Podpis profesionálnej zmluvy</figcaption>
+              </figure>
+            </li>
             <li>
               <figure class="career__item">
                 <div class="career__img"><img src="assets/img/leopold/kariera-reprezentacia.webp" alt="Leopold Mizerák v zápase mládežníckej reprezentácie Slovenska" width="600" height="750" loading="lazy" decoding="async"></div>
@@ -564,7 +579,7 @@
           <a class="insta-feature" href="https://www.instagram.com/lm_capital_/" target="_blank" rel="noopener">
             <img src="assets/img/leopold/leopold-instagram.webp" srcset="assets/img/leopold/leopold-instagram-560.webp 560w, assets/img/leopold/leopold-instagram.webp 900w" sizes="(max-width: 760px) 100vw, (max-width: 1024px) 50vw, 30vw" alt="Leopold Mizerák pri strele v drese FC Nitra" width="900" height="1305" loading="lazy" decoding="async">
             <span class="insta-feature__head" aria-hidden="true">
-              <span class="insta-feature__avatar"><img src="assets/img/leopold/leopold-portret-480.webp" alt="" width="480" height="600" loading="lazy" decoding="async"></span>
+              <span class="insta-feature__avatar"><img src="assets/img/leopold/leopold-avatar.webp" alt="" width="160" height="160" loading="lazy" decoding="async"></span>
               <span class="insta-feature__id"><strong>lm_capital_</strong><small>Leopold Mizerák</small></span>
             </span>
             <span class="insta-feature__foot"><span>Sledujte ma na Instagrame</span><span class="insta-feature__cta" aria-hidden="true"><svg class="icon"><use href="#i-instagram"/></svg></span></span>
@@ -578,14 +593,26 @@
             </li>
             <li>
               <a class="insta-post insta-post--photo" href="https://www.instagram.com/lm_capital_/" target="_blank" rel="noopener">
-                <img src="assets/img/leopold/leopold-zapas.webp" alt="Leopold Mizerák s loptou počas zápasu" width="640" height="640" loading="lazy" decoding="async">
-                <span class="insta-post__label" aria-hidden="true"><svg class="icon"><use href="#i-instagram"/></svg>@lm_capital_</span>
+                <img src="assets/img/leopold/leopold-investovanie.webp" alt="Leopold Mizerák počas stretnutia v kancelárii" width="640" height="640" loading="lazy" decoding="async">
+                <span class="insta-post__label" aria-hidden="true"><svg class="icon"><use href="#i-instagram"/></svg>Ako som začal investovať</span>
               </a>
             </li>
             <li>
               <a class="insta-post" href="https://www.instagram.com/lm_capital_/" target="_blank" rel="noopener">
                 <img src="assets/img/instagram/recesia.webp" alt="Príspevok na Instagrame: Čo je recesia?" width="640" height="640" loading="lazy" decoding="async">
                 <span class="insta-post__label" aria-hidden="true"><svg class="icon"><use href="#i-instagram"/></svg>Čo je recesia?</span>
+              </a>
+            </li>
+            <li>
+              <a class="insta-post insta-post--photo" href="https://www.instagram.com/lm_capital_/" target="_blank" rel="noopener">
+                <img src="assets/img/leopold/leopold-rozhovor.webp" alt="Leopold Mizerák počas rozhovoru v kaviarni" width="640" height="640" loading="lazy" decoding="async">
+                <span class="insta-post__label" aria-hidden="true"><svg class="icon"><use href="#i-instagram"/></svg>Rozhovory o investovaní</span>
+              </a>
+            </li>
+            <li>
+              <a class="insta-post insta-post--photo" href="https://www.instagram.com/lm_capital_/" target="_blank" rel="noopener">
+                <img src="assets/img/leopold/leopold-zapas.webp" alt="Leopold Mizerák s loptou počas zápasu" width="640" height="640" loading="lazy" decoding="async">
+                <span class="insta-post__label" aria-hidden="true"><svg class="icon"><use href="#i-instagram"/></svg>@lm_capital_</span>
               </a>
             </li>
             <li>

@@ -32,7 +32,20 @@ function finishSimple() {
 
 async function home() {
   const boot = document.querySelector('.boot');
+  // 3D úvod s grafom trhu: o tom, či sa má prehrať, rozhoduje skript v hlavičke (trieda intro-full)
   const fullIntro = html.classList.contains('intro-full');
+  // prehrá sa len vtedy, keď je stránka hore a poistka z hlavičky ešte nezobrazila obsah
+  const canPlayIntro = () => fullIntro && !html.classList.contains('intro-late') && window.scrollY < window.innerHeight * 0.3;
+  const restoreScroll = () => {
+    try {
+      history.scrollRestoration = 'auto';
+    } catch {}
+  };
+  // úvod začína vždy hore: po obnovení stránky prehliadač vracia pôvodnú pozíciu (pod úvodnou obrazovkou to nevidno)
+  if (fullIntro) {
+    window.scrollTo(0, 0);
+    lenis?.scrollTo(0, { immediate: true, force: true });
+  }
   const t0 = performance.now();
   const progress = (p) => boot && boot.style.setProperty('--p', String(p));
   progress(0.12);
@@ -45,7 +58,7 @@ async function home() {
     html.classList.add('hero-in');
     basics.startCounters();
   };
-  // bez ?intro sa obsah zobrazí hneď a 3D logo sa zloží z častíc, keď je scéna pripravená
+  // bez úvodu sa obsah zobrazí hneď a 3D logo sa zloží z častíc, keď je scéna pripravená
   if (!fullIntro) reveal();
 
   const [{ initZoom }, { initCalculator }] = await Promise.all([
@@ -78,15 +91,21 @@ async function home() {
       finished = true;
       director.enabled = true;
       lenis?.start();
+      restoreScroll();
     };
     let introTl = null;
-    if (fullIntro) {
-      // ?intro: 3D graf trhu. Boot aspoň chvíľu, potom sa rozplynie do obchodného parketu
+    if (canPlayIntro()) {
+      // úvodná obrazovka aspoň chvíľu, potom sa rozplynie do obchodného parketu
       lenis?.stop();
       await new Promise((r) => setTimeout(r, Math.max(0, 900 - (performance.now() - t0))));
+    }
+    if (canPlayIntro()) {
       boot?.classList.add('is-leaving');
       introTl = runMarketIntro({ stage, market: stage.market, sound, onReveal: reveal, onDone: done });
     } else {
+      // krátka verzia: obsah hneď, logo sa zloží z častíc
+      boot?.classList.add('is-leaving');
+      reveal();
       introTl = runIntro({ stage, onDone: done });
       // stránka otvorená uprostred (obnovenie, odkaz s kotvou): scéna hneď podľa pozície
       if (window.scrollY > window.innerHeight * 0.3 || location.hash.length > 1) introTl.progress(1, false);
@@ -102,6 +121,7 @@ async function home() {
     html.classList.add('no-stage');
     boot?.classList.add('is-leaving');
     reveal();
+    restoreScroll();
   }
 
   await initZoom({ reduce, sound });

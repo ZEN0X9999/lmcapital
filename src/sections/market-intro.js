@@ -165,6 +165,12 @@ export function runMarketIntro({ stage, market, sound, onReveal, onDone }) {
   };
   stage.extras.push(extra);
 
+  // CSS animácia tlačidla (fadeIn) by prebila inline opacity, preto ju najprv zrušíme
+  const hideSkip = () => {
+    skip.style.animation = 'none';
+    skip.style.pointerEvents = 'none';
+    gsap.to(skip, { opacity: 0, duration: 0.35, overwrite: true });
+  };
   let revealed = false;
   const reveal = () => {
     if (revealed) return;
@@ -221,12 +227,20 @@ export function runMarketIntro({ stage, market, sound, onReveal, onDone }) {
     .add(reveal, 6.3)
     .to(s, { meshReveal: 1, duration: 1.0, ease: 'power2.inOut' }, 7.65)
     .to(s, { pOpacity: 0, turb: end.turb, bright: 1, bloom: end.bloom ?? 0.55, duration: 0.9, ease: 'power2.out' }, 7.85)
-    .to(root, { opacity: 0, duration: 0.6, ease: 'power2.out' }, 5.9);
+    .to(root, { opacity: 0, duration: 0.6, ease: 'power2.out' }, 5.9)
+    // po záblesku už nie je čo preskakovať: tlačidlo zmizne skôr, než sa objaví obsah stránky
+    .add(hideSkip, 5.7);
 
   const skipAll = () => {
     if (tl.progress() >= 1) return;
     tl.progress(1, false);
   };
+  // počas úvodu zostáva stránka hore (prehliadač môže pozíciu po obnovení vrátiť aj neskôr)
+  const keepTop = () => {
+    if (window.scrollY > 0) window.scrollTo(0, 0);
+  };
+  keepTop();
+  window.addEventListener('scroll', keepTop, { passive: true });
   skip.addEventListener('click', skipAll);
   const opts = { passive: true };
   window.addEventListener('wheel', skipAll, opts);
@@ -238,6 +252,7 @@ export function runMarketIntro({ stage, market, sound, onReveal, onDone }) {
   window.addEventListener('keydown', onKey);
 
   function cleanup() {
+    window.removeEventListener('scroll', keepTop);
     window.removeEventListener('wheel', skipAll, opts);
     window.removeEventListener('touchmove', skipAll, opts);
     window.removeEventListener('keydown', onKey);
@@ -246,7 +261,8 @@ export function runMarketIntro({ stage, market, sound, onReveal, onDone }) {
     market.active = false;
     market.group.visible = false;
     html.classList.remove('intro-running');
-    gsap.to(skip, { opacity: 0, duration: 0.3, onComplete: () => skip.remove() });
+    hideSkip();
+    setTimeout(() => skip.remove(), 400);
     setTimeout(() => root.remove(), 700);
     // po úvode sa kamera opäť pohybuje svojou bežnou rýchlosťou
     setTimeout(() => {
