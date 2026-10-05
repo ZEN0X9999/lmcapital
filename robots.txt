@@ -1,4 +1,5 @@
 User-agent: *
 Allow: /
+Disallow: /archive/
 
-Sitemap: https://zen0x9999.github.io/lmcapital/sitemap.xml
+Sitemap: https://www.lmcapital.sk/sitemap.xml

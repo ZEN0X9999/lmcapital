@@ -4,12 +4,13 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <!-- GitHub Pages zobrazí túto stránku pre akúkoľvek neexistujúcu adresu (aj vnorenú).
-       Pevná základná cesta platí už pre predbežné načítanie súborov prehliadačom. -->
-  <base href="/lmcapital/">
+       Web beží na vlastnej doméne v koreni, preto je základná cesta „/“
+       (platí už pre predbežné načítanie súborov prehliadačom). -->
+  <base href="/">
   <script>
     (function () {
-      // mimo /lmcapital/ (napr. lokálny server alebo vlastná doména) je základom koreň webu
-      if (location.pathname.indexOf('/lmcapital/') !== 0) document.querySelector('base').href = '/';
+      // záloha: ak by web znova bežal pod cestou /lmcapital/ (github.io bez vlastnej domény)
+      if (location.pathname.indexOf('/lmcapital/') === 0) document.querySelector('base').href = '/lmcapital/';
       var pref = null;
       try { pref = localStorage.getItem('lm-motion'); } catch (e) {}
       if (pref ? pref === 'off' : window.matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('reduce-motion');
