@@ -88,8 +88,11 @@
       "postalCode": "934 05",
       "addressCountry": "SK"
     },
-    "identifier": { "@type": "PropertyValue", "propertyID": "IČO", "value": "57814082" },
-    "founder": { "@type": "Person", "name": "Leopold Mizerák", "jobTitle": "Zakladateľ a konateľ" },
+    "identifier": [
+      { "@type": "PropertyValue", "propertyID": "IČO", "value": "57814082" },
+      { "@type": "PropertyValue", "propertyID": "Registračné číslo NBS", "value": "296016" }
+    ],
+    "founder": { "@type": "Person", "name": "Leopold Mizerák", "jobTitle": "Zakladateľ a konateľ", "image": "https://www.lmcapital.sk/assets/img/leopold/leopold-portret-800.webp" },
     "areaServed": { "@type": "Country", "name": "Slovensko" },
     "knowsLanguage": "sk",
     "sameAs": ["https://www.instagram.com/lm_capital_/"],
@@ -123,6 +126,7 @@
     <symbol id="i-sigma" viewBox="0 0 24 24"><path d="M18 5H6l6.5 7L6 19h12"/></symbol>
     <symbol id="i-horizon" viewBox="0 0 24 24"><path d="M2.5 17.5h19M6 21h12M7 17.5a5 5 0 0 1 10 0M12 4v3M4.9 8.9 7 11M19.1 8.9 17 11"/></symbol>
     <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 4v16M6 14l6 6 6-6"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 4.5 6v5.6c0 4.5 3.2 8.3 7.5 9.4 4.3-1.1 7.5-4.9 7.5-9.4V6L12 3z"/><path d="m8.8 12.1 2.2 2.2 4.3-4.4"/></symbol>
   </svg>
 
   <div class="boot" aria-hidden="true">
@@ -202,6 +206,7 @@
             <a class="btn btn--ghost" href="sluzby.html">Naše služby</a>
           </div>
           <p class="hero__note" data-hero style="--h:6"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Úvodné stretnutie je nezáväzné – osobne alebo online.</p>
+          <p class="hero__nbs" data-hero style="--h:6"><svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg><span>Registrácia v&nbsp;Národnej banke Slovenska</span><strong>č.&nbsp;296016</strong></p>
         </div>
         <div class="hero__space" aria-hidden="true">
           <div class="hero__visual hero__fallback">
@@ -269,6 +274,10 @@
             <a class="link-arrow" href="#o-mne">Spoznajte zakladateľa <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
           </div>
         </div>
+
+        <figure class="about__photo" data-reveal>
+          <img src="assets/img/leopold/leopold-kancelaria-1600.webp" srcset="assets/img/leopold/leopold-kancelaria-960.webp 960w, assets/img/leopold/leopold-kancelaria-1600.webp 1600w, assets/img/leopold/leopold-kancelaria-2400.webp 2400w" sizes="(max-width: 1344px) 94vw, 1248px" alt="Leopold Mizerák, zakladateľ LMCapital, pri stole v kancelárii s výhľadom na mesto" width="2400" height="1600" loading="lazy" decoding="async">
+        </figure>
 
         <ul class="principles" role="list">
           <li class="principle" data-reveal>
@@ -380,11 +389,11 @@
             <figure class="portrait">
               <div class="portrait__art">
                 <div class="portrait__frame">
-                  <img class="portrait__photo" src="assets/img/leopold/leopold-profil.webp" srcset="assets/img/leopold/leopold-profil-480.webp 480w, assets/img/leopold/leopold-profil.webp 800w" sizes="(max-width: 1024px) 24rem, 32vw" alt="Leopold Mizerák (vľavo) počas stretnutia v kancelárii" width="800" height="1000" loading="lazy" decoding="async">
+                  <img class="portrait__photo" src="assets/img/leopold/leopold-portret-800.webp" srcset="assets/img/leopold/leopold-portret-480.webp 480w, assets/img/leopold/leopold-portret-800.webp 800w, assets/img/leopold/leopold-portret-1200.webp 1200w" sizes="(max-width: 1024px) 24rem, 32vw" alt="Portrét Leopolda Mizeráka, zakladateľa LMCapital" width="800" height="1000" loading="lazy" decoding="async">
                 </div>
               </div>
               <figcaption class="portrait__caption">
-                <strong>Leopold Mizerák <small>(vľavo)</small></strong>
+                <strong>Leopold Mizerák</strong>
                 <span>Zakladateľ a konateľ<br>LMCapital s.&nbsp;r.&nbsp;o.</span>
               </figcaption>
             </figure>
@@ -652,7 +661,7 @@
 
           <div class="contact-card" data-reveal style="--d:3">
             <div class="contact-card__person">
-              <span class="contact-card__avatar"><img src="assets/img/brand/monogram.svg" alt="" width="278" height="225"></span>
+              <span class="contact-card__avatar contact-card__avatar--photo"><img src="assets/img/leopold/leopold-avatar-320.webp" alt="" width="320" height="320" loading="lazy" decoding="async"></span>
               <div>
                 <p class="contact-card__name">Leopold Mizerák</p>
                 <p class="contact-card__role">Zakladateľ LMCapital s.&nbsp;r.&nbsp;o.</p>
@@ -687,7 +696,7 @@
               <a class="btn btn--gold btn--sm" href="tel:+421917450780"><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg>Zavolať</a>
               <a class="btn btn--ghost btn--sm" href="assets/leopold-mizerak.vcf" download><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg>Uložiť kontakt</a>
             </div>
-            <p class="contact-card__legal">LMCapital s.&nbsp;r.&nbsp;o. · IČO 57&nbsp;814&nbsp;082 · Perecká ul. 2968/16, 934&nbsp;05 Levice</p>
+            <p class="contact-card__legal">LMCapital s.&nbsp;r.&nbsp;o. · IČO 57&nbsp;814&nbsp;082 · Registračné číslo NBS 296016 · Perecká ul. 2968/16, 934&nbsp;05 Levice</p>
           </div>
         </div>
 
@@ -727,8 +736,7 @@
                 <span class="field__error" id="f-msg-err" aria-live="polite"></span>
               </div>
             </div>
-            <p class="form-note">Po kliknutí na „Odoslať správu“ sa otvorí váš e-mailový program s&nbsp;pripravenou správou. Údaje použijeme len na odpoveď na vašu požiadavku. Viac v&nbsp;časti <button class="motion-toggle" type="button" data-motion-toggle aria-pressed="true">Animácie: zapnuté</button>
-          <a href="ochrana-osobnych-udajov.html">Ochrana osobných údajov</a>.</p>
+            <p class="form-note">Po kliknutí na „Odoslať správu“ sa otvorí váš e-mailový program s&nbsp;pripravenou správou. Údaje použijeme len na odpoveď na vašu požiadavku. Viac v&nbsp;časti <a href="ochrana-osobnych-udajov.html">Ochrana osobných údajov</a>.</p>
             <div class="form-actions">
               <button class="btn btn--dark" type="submit">Odoslať správu <svg class="icon icon--arrow" aria-hidden="true"><use href="#i-arrow"/></svg></button>
               <span class="form-actions__alt">alebo volajte <a href="tel:+421917450780">+421&nbsp;917&nbsp;450&nbsp;780</a></span>
@@ -782,12 +790,13 @@
         </div>
       </div>
       <div class="footer__legal">
-        <p><strong>LMCapital s.&nbsp;r.&nbsp;o.</strong> · Perecká ul. 2968/16, 934&nbsp;05 Levice · IČO: 57&nbsp;814&nbsp;082 · Zapísaná v Obchodnom registri Okresného súdu Nitra, oddiel: Sro, vložka č. 71244/N</p>
+        <p><strong>LMCapital s.&nbsp;r.&nbsp;o.</strong> · Perecká ul. 2968/16, 934&nbsp;05 Levice · IČO: 57&nbsp;814&nbsp;082 · Registračné číslo NBS: 296016 · Zapísaná v Obchodnom registri Okresného súdu Nitra, oddiel: Sro, vložka č. 71244/N</p>
         <p>Informácie na tejto webovej stránke majú výlučne informatívny charakter a nepredstavujú investičné odporúčanie ani ponuku na kúpu či predaj finančných nástrojov. Investovanie je spojené s rizikom. Hodnota investície môže klesať aj stúpať a návratnosť pôvodne investovanej sumy nie je zaručená. Výnosy dosiahnuté v minulosti nie sú zárukou budúcich výnosov.</p>
       </div>
       <div class="footer__bottom">
         <p>© <span data-year>2026</span> LMCapital s.&nbsp;r.&nbsp;o. Všetky práva vyhradené.</p>
         <nav aria-label="Právne informácie">
+          <button class="motion-toggle" type="button" data-motion-toggle aria-pressed="true">Animácie: zapnuté</button>
           <a href="ochrana-osobnych-udajov.html">Ochrana osobných údajov</a>
           <a class="social-btn" href="https://www.instagram.com/lm_capital_/" target="_blank" rel="noopener" aria-label="LMCapital na Instagrame"><svg class="icon" aria-hidden="true"><use href="#i-instagram"/></svg></a>
         </nav>

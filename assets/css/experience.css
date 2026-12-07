@@ -822,17 +822,77 @@ main, .site-footer { position: relative; z-index: 1; }
 /* ======================================================================
    Fotografie zakladateľa: portrét, galéria kariéry, Instagram
    ====================================================================== */
-.portrait__photo { object-position: 50% 50%; }
-/* profilová fotka s dvoma osobami: miernejší oblúk, aby neorezal hlavu vyššej postavy pri hornom okraji */
-.portrait__frame,
-.portrait__art::before { border-radius: 34% 34% var(--radius) var(--radius) / 20% 20% var(--radius) var(--radius); }
-.portrait__caption small { font-family: var(--font-sans); font-size: 0.8125rem; font-weight: 500; color: var(--ink-muted); }
+.portrait__photo { object-position: 50% 0%; }
 .portrait__frame::after {
   content: "";
   position: absolute;
   inset: 0;
   background: linear-gradient(180deg, rgba(21, 28, 39, 0) 68%, rgba(21, 28, 39, 0.4) 100%);
   pointer-events: none;
+}
+
+/* O nás: široká fotka z fotenia (december 2026) */
+.about__photo {
+  position: relative;
+  margin: clamp(3rem, 6vw, 5rem) 0 0;
+  aspect-ratio: 2 / 1;
+  overflow: hidden;
+  border-radius: var(--radius);
+  background: var(--ivory-200);
+  box-shadow: 0 45px 90px -50px rgba(21, 28, 39, 0.6);
+}
+.about__photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; }
+.about__photo::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: inset 0 0 0 1px rgba(125, 95, 54, 0.18);
+  pointer-events: none;
+}
+
+/* kontaktná karta a výzva na podstránke: skutočná fotka namiesto monogramu */
+.contact-card__avatar--photo { overflow: hidden; }
+.contact-card__avatar--photo img { width: 100%; height: 100%; object-fit: cover; }
+.cta-band__avatar {
+  display: block;
+  width: 7.5rem;
+  height: 7.5rem;
+  margin: 0 auto 2.25rem;
+  overflow: hidden;
+  border: 1px solid var(--line-gold-strong);
+  border-radius: 50%;
+  box-shadow: 0 0 0 7px rgba(214, 179, 123, 0.07), 0 30px 60px -30px rgba(0, 0, 0, 0.8);
+}
+.cta-band__avatar img { width: 100%; height: 100%; object-fit: cover; }
+
+/* registrácia v NBS: viditeľne v úvode */
+.hero__nbs {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem 0.6rem;
+  margin-top: 1.1rem;
+  padding: 0.55rem 1.1rem 0.55rem 0.8rem;
+  border: 1px solid var(--line-gold-strong);
+  border-radius: 999px;
+  background: rgba(214, 179, 123, 0.07);
+  font-size: 0.8125rem;
+  line-height: 1.3;
+  color: var(--on-dark-muted);
+}
+.hero__nbs .icon { width: 1.15rem; height: 1.15rem; color: var(--gold-400); }
+.hero__nbs strong { font-weight: 600; letter-spacing: 0.06em; color: var(--gold-200); }
+@media (max-width: 520px) {
+  .hero__nbs {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 0.15rem 0.75rem;
+    width: fit-content;
+    padding: 0.7rem 1.1rem 0.7rem 0.9rem;
+    border-radius: 0.9rem;
+  }
+  .hero__nbs .icon { grid-row: span 2; align-self: center; }
 }
 
 .career { margin-top: clamp(4.5rem, 9vw, 8rem); }
@@ -1002,6 +1062,8 @@ main, .site-footer { position: relative; z-index: 1; }
 }
 @media (max-width: 760px) {
   .career__strip { grid-auto-columns: 68%; }
+  .about__photo { aspect-ratio: 4 / 3; }
+  .about__photo img { object-position: 60% 40%; }
   .insta-feed { grid-template-columns: minmax(0, 1fr); }
   .insta-feature { min-height: 0; aspect-ratio: 4 / 5; }
   .insta-feed .insta-grid { grid-template-columns: none; }
